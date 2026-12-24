@@ -1,0 +1,5690 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Mạng Máy Tính — 292 Câu Trắc Nghiệm</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg2: #111827;
+      --card: #162033;
+      --card-hover: #1d2a42;
+      --border: #26354d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg2: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--primary-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+    .js-warning {
+      background: #7c2d12;
+      color: #ffedd5;
+      border-bottom: 2px solid #f59e0b;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .err-banner {
+      background: #7f1d1d;
+      color: #fee2e2;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      border-bottom: 1px solid #ef4444;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1060px; margin: 0 auto;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.05rem; cursor: pointer;
+    }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.35);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--card); transition: all .15s;
+    }
+    .btn:hover { background: var(--card-hover); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: transparent; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: transparent; }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245, 158, 11, 0.45); }
+    .btn-danger { background: var(--bad-soft); color: var(--bad); border-color: rgba(239, 68, 68, 0.45); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 22px 16px 64px; }
+    .hidden { display: none !important; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(139,92,246,0.14));
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; margin-bottom: 20px;
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: center;
+    }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: 1.55rem; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 10px; text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .section-title {
+      font-size: 1.02rem; font-weight: 700; margin: 20px 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .settings-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      margin-bottom: 16px; font-size: 0.9rem;
+    }
+    .toggle-lbl { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .toggle-lbl input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .mode-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; text-align: left; transition: all .16s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .mode-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .mode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-bad { background: var(--bad-soft); color: var(--bad); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    .mode-title { font-weight: 700; font-size: 1rem; margin-top: 4px; }
+    .mode-desc { font-size: 0.84rem; color: var(--muted); }
+    .mini-bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 6px; }
+    .mini-bar > div { height: 100%; background: var(--ok); border-radius: 99px; transition: width .25s; }
+
+    .search-box { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-input {
+      flex: 1; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.94rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-results { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
+    .sr-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+    .sr-ans { color: var(--ok); font-weight: 700; margin-top: 6px; }
+    .sr-hint { color: var(--muted); font-size: 0.83rem; margin-top: 4px; }
+
+    .quiz-layout { display: grid; grid-template-columns: 1fr 270px; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .quiz-layout { grid-template-columns: 1fr; } }
+    .quiz-header {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .progress-wrap { width: 100%; height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--purple)); transition: width .2s; }
+    .timer-badge {
+      font-family: ui-monospace, monospace; font-weight: 800; font-size: 0.95rem;
+      padding: 4px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--warn);
+    }
+
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .q-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .q-text { font-size: 1.12rem; font-weight: 700; margin-bottom: 18px; line-height: 1.55; }
+    .neg-badge {
+      display: inline-block; background: var(--bad-soft); color: var(--bad);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 0 6px; border-radius: 6px; font-weight: 800;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg2);
+      display: flex; align-items: flex-start; gap: 12px; transition: all .14s;
+      font-size: 0.96rem;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-key {
+      min-width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card); border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: transparent; }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; border-color: transparent; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .opt-btn.wrong .opt-key { background: var(--bad); color: #fff; border-color: transparent; }
+
+    .hint-box {
+      margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+      background: var(--warn-soft); border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.9rem;
+    }
+    .feedback-box {
+      margin-top: 16px; padding: 13px 15px; border-radius: 12px; font-size: 0.92rem;
+      border: 1px solid var(--border);
+    }
+    .feedback-box.ok { background: var(--ok-soft); border-color: rgba(16, 185, 129, 0.5); }
+    .feedback-box.bad { background: var(--bad-soft); border-color: rgba(239, 68, 68, 0.5); }
+
+    .q-footer {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .nav-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      position: sticky; top: 74px;
+    }
+    .nav-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      max-height: 360px; overflow-y: auto; margin-top: 10px; padding-right: 4px;
+    }
+    .nav-cell {
+      height: 34px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg2);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .nav-cell.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .nav-cell.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-cell.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .nav-cell.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .nav-cell.flagged::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--warn);
+    }
+
+    .result-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; text-align: center; margin-bottom: 18px;
+    }
+    .score-big { font-size: 2.7rem; font-weight: 900; margin: 8px 0; }
+    .review-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; text-align: left; }
+    .review-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    }
+    .review-item.bad { border-left: 4px solid var(--bad); }
+    .review-item.ok { border-left: 4px solid var(--ok); }
+
+    .modal-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 80;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 780px; max-height: 88vh; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tabs { display: flex; gap: 6px; padding: 10px 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 12px; font-weight: 700; font-size: 0.86rem; color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
+    th { background: var(--card); font-weight: 700; }
+
+    .calc-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    }
+    .calc-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .calc-row input, .calc-row select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text); font-weight: 700; font-size: 0.92rem;
+    }
+    .bit-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 12px 0; }
+    .bit-cell {
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; text-align: center;
+      font-family: ui-monospace, monospace;
+    }
+    .bit-cell.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 800; }
+    .bit-cell small { display: block; font-size: 0.7rem; color: var(--muted); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1px solid #334155;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="jsWarning" class="js-warning">
+    ⚠️ Trình xem hiện tại đang <strong>CHẶN JavaScript</strong> (bạn đang mở bằng khung xem trước của Chat / Finder Quick Look / Zalo / Files). Hãy <strong>tải file về máy</strong> rồi bấm chuột phải → <strong>Open With → Google Chrome hoặc Safari</strong> để bấm làm bài!
+  </div>
+  <div id="errBanner" class="err-banner hidden"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">🌐</div>
+        <div>
+          <div>MMT 292 Quiz <span id="readyDot" style="font-size:0.75rem;color:var(--ok);display:none;">● Sẵn sàng</span></div>
+          <div style="font-size:0.72rem;color:var(--muted);font-weight:500;">Ngân hàng Mạng máy tính (231005)</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-warn btn-sm" onclick="openCheatSheet()">⚡ Tờ phao & Tính Subnet</button>
+        <button type="button" class="btn btn-sm" onclick="shareLink()">🔗 Share link</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">☀️ Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="homeView">
+      <div class="hero">
+        <div>
+          <h1>Ôn thi Mạng máy tính — Trọn bộ 292 câu</h1>
+          <p>Đủ 5 chương (Vật lý, Liên kết dữ liệu, Lớp Mạng & Subnetting, Giao vận, Ứng dụng). Tự động lưu tiến độ & gom riêng các câu bạn làm sai ngay trên trình duyệt.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button type="button" class="btn btn-primary" onclick="startQuiz('exam40')">🔥 Thi thử 40 câu (45p)</button>
+            <button type="button" class="btn btn-warn" onclick="startQuiz('hot')">🚨 53 câu hay dính bẫy</button>
+            <button type="button" class="btn btn-danger" id="wrongBtnHero" onclick="startQuiz('wrong')">🎯 Gỡ câu sai (<span id="wrongCountHero">0</span>)</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statDone" style="color:var(--primary)">0/292</div>
+            <div class="stat-lbl">Đã nắm vững</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statWrong" style="color:var(--bad)">0</div>
+            <div class="stat-lbl">Đang sai</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAcc" style="color:var(--ok)">0%</div>
+            <div class="stat-lbl">Tiến độ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-bar">
+        <strong style="color:var(--muted)">⚙️ Tùy chọn:</strong>
+        <label class="toggle-lbl"><input type="checkbox" id="optShuffleQ" /> Trộn thứ tự câu hỏi</label>
+        <label class="toggle-lbl"><input type="checkbox" id="optShuffleA" checked /> Trộn đáp án A/B/C/D</label>
+        <label class="toggle-lbl"><input type="checkbox" id="optInstant" checked /> Chấm ngay từng câu (Luyện tập)</label>
+        <button type="button" class="btn btn-sm" style="margin-left:auto" onclick="resetProgress()">🔄 Đặt lại tiến độ</button>
+      </div>
+
+      <div class="section-title">
+        <span>📚 Chọn chương hoặc bộ đề luyện tập</span>
+      </div>
+      <div class="mode-grid" id="modeGrid"></div>
+
+      <div class="section-title" style="margin-top:28px;">
+        <span>🔎 Tra cứu nhanh trong 292 câu</span>
+        <span style="font-size:0.82rem;color:var(--muted)" id="searchCount">Nhập từ khóa (vd: SMTP, /27, CSMA, TTL, không đúng...)</span>
+      </div>
+      <div class="search-box">
+        <input class="search-input" id="searchInput" type="text" placeholder="Gõ từ khóa để tìm câu hỏi và đáp án nhanh..." oninput="runSearch()" />
+        <button type="button" class="btn" onclick="document.getElementById('searchInput').value='';runSearch()">Xóa</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+
+    <section id="quizView" class="hidden">
+      <div class="quiz-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="confirmExit()">← Trang chủ</button>
+          <strong id="quizTitle">Luyện tập</strong>
+          <span class="pill" id="quizCounter">1 / 10</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="timer-badge hidden" id="timerBadge">45:00</span>
+          <button type="button" class="btn btn-ok btn-sm" onclick="finishQuiz(false)">✅ Nộp bài</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div>
+          <div class="q-card">
+            <div class="q-meta">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <span class="pill" id="qCode">C1-Câu 1</span>
+                <span class="pill pill-purple" id="qChapter">Chương 1</span>
+                <span class="pill pill-warn hidden" id="qHotBadge">🚨 Hay bẫy</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm" id="flagBtn" onclick="toggleFlag()">☆ Đánh dấu</button>
+                <button type="button" class="btn btn-warn btn-sm" id="hintBtn" onclick="toggleHint()">💡 Gợi ý (H)</button>
+              </div>
+            </div>
+
+            <div class="q-text" id="qText"></div>
+            <div class="options-list" id="optionsList"></div>
+            <div class="hint-box hidden" id="hintBox"></div>
+            <div class="feedback-box hidden" id="feedbackBox"></div>
+
+            <div class="q-footer">
+              <button type="button" class="btn" id="prevBtn" onclick="moveQ(-1)">← Câu trước</button>
+              <div style="font-size:0.8rem;color:var(--muted)">Phím tắt: 1–4 chọn • ←/→ chuyển câu • H gợi ý</div>
+              <button type="button" class="btn btn-primary" id="nextBtn" onclick="moveQ(1)">Câu tiếp →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="nav-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.9rem;">Bảng câu hỏi</strong>
+            <span style="font-size:0.78rem;color:var(--muted)" id="navSummary">0 đã làm</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="setNavFilter('all')">Tất cả</button>
+            <button type="button" class="btn btn-sm" onclick="setNavFilter('todo')">Chưa làm</button>
+            <button type="button" class="btn btn-sm" onclick="setNavFilter('flag')">⭐ Đánh dấu</button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="hidden">
+      <div class="result-card">
+        <span class="pill pill-purple" id="resModeBadge">Kết quả</span>
+        <div class="score-big" id="resScore">0 / 0</div>
+        <div style="color:var(--muted);margin-bottom:16px;" id="resSub"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="goHome()">🏠 Về trang chủ</button>
+          <button type="button" class="btn btn-danger" id="retryWrongBtn" onclick="retrySessionWrong()">🎯 Làm lại câu sai đợt này</button>
+          <button type="button" class="btn" onclick="openCheatSheet()">⚡ Xem tờ phao ôn nhanh</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>📝 Chi tiết bài làm</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-sm" onclick="renderReview('wrong')">Chỉ xem câu sai</button>
+          <button type="button" class="btn btn-sm" onclick="renderReview('all')">Xem tất cả</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="cheatModal" onclick="if(event.target===this)closeCheatSheet()">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>⚡ Tờ phao 1 trang & Máy tính nhẩm Subnet</strong>
+        <button type="button" class="btn btn-sm" onclick="closeCheatSheet()">✕ Đóng</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="switchTab('tabSubnet', this)">🧮 Máy tính Subnet</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabPorts', this)">🔌 Bảng Port C5</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabIP', this)">🌐 Lớp IP & OSI/TCP</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabTraps', this)">🚨 Bẫy hay mất điểm</button>
+      </div>
+      <div class="modal-body">
+        <div id="tabSubnet">
+          <div class="calc-box">
+            <strong>1. Chia mạng LAN từ /24 (Dạng Câu 109, 125, 170, 192, 198)</strong>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:3px;">Quy tắc: Lũy thừa 2 đến khi ≥ số LAN → số mũ là số bit <code>1</code>. Cộng theo <code>128-64-32-16-8-4-2-1</code>.</div>
+            <div class="calc-row">
+              <label>Số mạng LAN cần chia: <input type="number" id="inLan" value="5" min="1" max="64" style="width:76px" oninput="calcFromLan()" /></label>
+              <span style="color:var(--muted)">hoặc</span>
+              <label>Số máy/LAN: <input type="number" id="inHost" value="30" min="2" max="126" style="width:76px" oninput="calcFromHost()" /></label>
+            </div>
+            <div class="bit-strip" id="lanBits"></div>
+            <div id="lanOut" style="font-size:0.9rem;"></div>
+          </div>
+
+          <div class="calc-box">
+            <strong>2. Đổi nhanh /X sang Subnet Mask & Bước nhảy</strong>
+            <div class="calc-row">
+              <label>Chọn Prefix (CIDR): <select id="inCidr" onchange="calcCidr()"></select></label>
+            </div>
+            <div id="cidrOut" style="margin-top:10px;font-size:0.9rem;"></div>
+          </div>
+
+          <table>
+            <thead><tr><th>Đuôi (/24)</th><th>CIDR</th><th>Bit 1 / 0</th><th>Bước nhảy</th><th>Số mạng</th><th>Máy/LAN (-2)</th></tr></thead>
+            <tbody>
+              <tr><td><code>.128</code></td><td>/25</td><td>1 / 7</td><td>128</td><td>2</td><td>126</td></tr>
+              <tr><td><code>.192</code></td><td>/26</td><td>2 / 6</td><td>64</td><td>4</td><td>62</td></tr>
+              <tr><td><strong><code>.224</code></strong></td><td><strong>/27</strong></td><td><strong>3 / 5</strong></td><td><strong>32</strong></td><td><strong>8</strong></td><td><strong>30</strong></td></tr>
+              <tr><td><code>.240</code></td><td>/28</td><td>4 / 4</td><td>16</td><td>16</td><td>14</td></tr>
+              <tr><td><strong><code>.248</code></strong></td><td><strong>/29</strong></td><td><strong>5 / 3</strong></td><td><strong>8</strong></td><td><strong>32</strong></td><td><strong>6</strong></td></tr>
+              <tr><td><code>.252</code></td><td>/30</td><td>6 / 2</td><td>4</td><td>64</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tabPorts" class="hidden">
+          <table>
+            <thead><tr><th>Giao thức</th><th>Port chuẩn</th><th>Lớp dưới</th><th>Công dụng & Mẹo nhớ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>FTP</strong></td><td><code>21</code> (điều khiển) / <code>20</code> (dữ liệu)</td><td>TCP</td><td>Truyền file tin cậy (File Transfer Protocol)</td></tr>
+              <tr><td><strong>SSH</strong></td><td><code>22</code></td><td>TCP</td><td>Điều khiển từ xa có mã hóa</td></tr>
+              <tr><td><strong>Telnet</strong></td><td><code>23</code></td><td>TCP</td><td>Điều khiển thiết bị từ xa (văn bản rõ)</td></tr>
+              <tr><td><strong>SMTP</strong></td><td><strong><code>25</code></strong></td><td>TCP</td><td><strong>S = Send</strong> → Gửi mail (Client→Server & giữa các MailServer)</td></tr>
+              <tr><td><strong>DNS</strong></td><td><strong><code>53</code></strong></td><td>UDP & TCP</td><td>Phân giải tên miền ↔ IP (dùng CẢ tin cậy & không tin cậy)</td></tr>
+              <tr><td><strong>HTTP</strong></td><td><strong><code>80</code></strong></td><td>TCP</td><td>Web siêu văn bản (Client–Server; GET/POST định dạng ASCII)</td></tr>
+              <tr><td><strong>POP3</strong></td><td><strong><code>110</code></strong></td><td>TCP</td><td><strong>P = Pull</strong> → Tải thư từ Mailbox về máy (yêu cầu chứng thực)</td></tr>
+              <tr><td><strong>IMAP</strong></td><td><code>143</code></td><td>TCP</td><td>Đọc & đồng bộ thư trên máy chủ</td></tr>
+              <tr><td><strong>SNMP</strong></td><td><code>161 / 162</code></td><td>UDP</td><td>Quản lý, giám sát thiết bị mạng</td></tr>
+              <tr><td><strong>HTTPS</strong></td><td><strong><code>443</code></strong></td><td>TCP</td><td>Web có bảo mật SSL/TLS (mã hóa ở tầng Trình diễn)</td></tr>
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:8px;">⚠️ <strong>Mẹo hỏi chéo tầng:</strong> Đề hỏi <em>"SMTP / HTTP / FTP dùng giao thức nào ở LỚP DƯỚI (hoặc lớp giao vận)?"</em> → Khoanh thẳng <strong>TCP</strong>.</p>
+        </div>
+
+        <div id="tabIP" class="hidden">
+          <strong>Phân lớp IPv4 (luôn soi Byte đầu tiên X):</strong>
+          <table>
+            <thead><tr><th>Lớp</th><th>Bit đầu</th><th>Khoảng byte X</th><th>Mask mặc định</th><th>Số mạng / Host tối đa</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lớp A</strong></td><td><code>0</code></td><td><code>1 – 126</code> (0&lt;X&lt;128)</td><td>255.0.0.0 (/8)</td><td>2⁷ mạng / 2²⁴-2 host</td></tr>
+              <tr><td><strong>Lớp B</strong></td><td><code>10</code></td><td><code>128 – 191</code> (127&lt;X&lt;192)</td><td>255.255.0.0 (/16)</td><td>16.384 mạng / <strong>65.534</strong> host</td></tr>
+              <tr><td><strong>Lớp C</strong></td><td><code>110</code></td><td><code>192 – 223</code> (191&lt;X&lt;224)</td><td>255.255.255.0 (/24)</td><td>2²¹ mạng / <strong>254</strong> host (tổng 256 IP)</td></tr>
+              <tr><td><strong>Lớp D</strong></td><td><code>1110</code></td><td><code>224 – 239</code></td><td>Multicast</td><td>Đa bá (Multicast)</td></tr>
+            </tbody>
+          </table>
+          <strong>Thứ tự đóng gói PDU (trên xuống):</strong> <code>Data</code> (L7-5) → <code>Segment</code> (L4) → <code>Packet</code> (L3) → <code>Frame</code> (L2) → <code>Bit</code> (L1).<br/>
+          <strong>Thiết bị theo tầng:</strong> Tầng 1: Hub, Repeater, Modem | Tầng 2: Switch, Bridge (MAC 48 bit) | Tầng 3: Router (IP 32 bit).<br/>
+          <strong>Phân giải địa chỉ:</strong> <code>ARP</code> (IP → MAC) | <code>RARP</code> (MAC → IP) | <code>Ping</code> dùng <code>ICMP</code>.
+        </div>
+
+        <div id="tabTraps" class="hidden">
+          <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;">
+            <li><strong>Bẫy chữ "KHÔNG" (C2 & C4):</strong> Luôn dừng 2 giây xác nhận câu đang hỏi cái SAI. Ví dụ: TCP <em>không</em> sửa sai tiêu đề; Port <em>không</em> định danh thiết bị; Checksum UDP tính <em>toàn bộ</em> phân đoạn (nên nói "chỉ tính tiêu đề" là SAI); kết thúc TCP dùng <code>FIN=1</code> (nói <code>SYN=1</code> là SAI).</li>
+            <li><strong>Bẫy bước 1 bắt tay 3 bước TCP:</strong> Chỉ bật <code>SYN=1, Seq=x</code> (CHƯA có <code>ACK=1</code>).</li>
+            <li><strong>Bẫy quên trừ 2:</strong> Lớp B = <code>65534</code> host (không phải 65535); Lớp C = <code>254</code> host (nhưng tổng IP là <code>256</code>); chia 5 mạng lớp C = <code>30</code> host (không phải 31).</li>
+            <li><strong>Bẫy Subnet Mask hợp lệ:</strong> Mỗi ô chỉ được mang 1 trong 9 số <code>0, 128, 192, 224, 240, 248, 252, 254, 255</code>. Gặp <code>197, 198, 223, 246, 1</code> là gạch ngay!</li>
+            <li><strong>Bẫy chính tả tiếng Anh:</strong> <code>Wide</code> (không phải World), <code>Multiple</code> (không phải Multimedia), <code>Transfer</code> (không phải Tranfer), <code>non-persistent</code> (không phải no-persistent).</li>
+            <li><strong>Cặp hay nhầm C1 & C2:</strong> Cáp chéo = T568A + T568B (đổi chân <code>1-3</code> và <code>2-6</code>, KHÔNG phải <code>2-8</code>); <code>CSMA/CD</code> cải tiến từ <code>CSMA</code>, khi bận có <code>3</code> giải thuật chờ; <code>Token Bus</code> mới dùng <strong>vòng logic</strong>; OSI đề xuất <code>1977</code>, công bố <code>1984</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+// Ngân hàng 292 câu trắc nghiệm Mạng máy tính (5 Chương)
+window.MMT_QUESTIONS = [
+  {
+    "ch": 1,
+    "code": "C1-Câu 1",
+    "q": "Đơn vị dữ liệu PDU (Protocol Data Unit) tại lớp Liên kết dữ liệu được gọi là ?",
+    "opts": [
+      "Dữ liệu",
+      "Khung",
+      "Gói tin",
+      "Phân đoạn"
+    ],
+    "ans": 1,
+    "hint": "Thứ tự PDU từ trên xuống: Dữ liệu (L7-5) -> Phân đoạn (L4) -> Gói tin (L3) -> Khung/Frame (L2) -> Bít (L1).",
+    "id": 1,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 2",
+    "q": "Đơn vị dữ liệu PDU (Protocol Data Unit) tại lớp Vật lý được gọi là ?",
+    "opts": [
+      "Phân đoạn",
+      "Khung",
+      "Gói tin",
+      "Bít"
+    ],
+    "ans": 3,
+    "hint": "Lớp Vật lý (tầng 1) truyền các tín hiệu nhị phân gọi là Bít (Bit).",
+    "id": 2,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 3",
+    "q": "Thiết bị định tuyến Router hoạt động tại lớp nào của mô hình OSI ?",
+    "opts": [
+      "Ứng dụng",
+      "Trình diễn",
+      "Phiên",
+      "Mạng"
+    ],
+    "ans": 3,
+    "hint": "Router định tuyến gói tin dựa trên địa chỉ IP tại lớp Mạng (tầng 3).",
+    "id": 3,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 4",
+    "q": "OSI viết tắt của từ ?",
+    "opts": [
+      "Open System Interconnect",
+      "Opens System Interconnection",
+      "Open Systems Interconect",
+      "Open Systems Interconnection"
+    ],
+    "ans": 3,
+    "hint": "Soi kỹ chính tả: Open Systems (có 's') Interconnection (đủ 'nn').",
+    "id": 4,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 5",
+    "q": "Khi tham gia kết nối mạng máy tính, người dùng có thể?",
+    "opts": [
+      "Tạo tài khoản người dùng trong hệ thống mạng",
+      "Đưa ra các yêu cầu để hệ thống mạng xử lý",
+      "Chia sẻ tài nguyên",
+      "Sử dụng chung máy tính"
+    ],
+    "ans": 2,
+    "hint": "Mục tiêu cốt lõi của mạng máy tính là chia sẻ tài nguyên (tệp, máy in, dữ liệu, đường truyền).",
+    "id": 5,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 6",
+    "q": "Mô hình OSI có số lớp nhiều hơn mô hình TCP/IP?",
+    "opts": [
+      "1 lớp",
+      "2 lớp",
+      "3 lớp",
+      "4 lớp"
+    ],
+    "ans": 2,
+    "hint": "OSI có 7 lớp, TCP/IP chuẩn có 4 lớp -> nhiều hơn 7 - 4 = 3 lớp.",
+    "id": 6,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 7",
+    "q": "Khi kết nối giữa Switch và PC, người ta sử dụng ?",
+    "opts": [
+      "Cáp UTP thẳng",
+      "Cáp UTP chéo",
+      "Cáp đồng trục thẳng",
+      "Cáp STP chéo"
+    ],
+    "ans": 0,
+    "hint": "Khác loại (Switch – PC) dùng cáp THẲNG; cùng loại (PC – PC, Switch – Switch) dùng cáp CHÉO.",
+    "id": 7,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 8",
+    "q": "Khi kết nối giữa PC và PC, người ta sử dụng ?",
+    "opts": [
+      "Cáp UTP thẳng",
+      "Cáp UTP chéo",
+      "Cáp đồng trục thẳng",
+      "Cáp đồng trục chéo"
+    ],
+    "ans": 1,
+    "hint": "Hai thiết bị cùng loại (PC – PC) dùng cáp UTP chéo (Crossover).",
+    "id": 8,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 9",
+    "q": "Thiết bị nào sau đây chỉ hoạt động ở lớp vật lý (Physical):",
+    "opts": [
+      "Switch",
+      "Repeater",
+      "Bridge",
+      "Router"
+    ],
+    "ans": 1,
+    "hint": "Repeater và Hub chỉ khuếch đại/lặp tín hiệu ở lớp Vật lý (tầng 1).",
+    "id": 9,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 10",
+    "q": "Cho biết thiết bị nào có thể được sử dụng phổ biến để kết nối các máy tính thành LAN?",
+    "opts": [
+      "Repeater",
+      "Modem",
+      "Switch",
+      "Firewall"
+    ],
+    "ans": 2,
+    "hint": "Switch (bộ chuyển mạch) là thiết bị trung tâm phổ biến nhất kết nối máy tính thành mạng LAN.",
+    "id": 10,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 11",
+    "q": "Kiến trúc một mạng LAN có thể là:",
+    "opts": [
+      "RING",
+      "BUS",
+      "STAR",
+      "Có thể phối hợp cả a, b và c"
+    ],
+    "ans": 3,
+    "hint": "Mạng LAN có thể thiết kế theo dạng Ring, Bus, Star hoặc kết hợp linh hoạt.",
+    "id": 11,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 12",
+    "q": "Hiện nay, khi kết nối mạng giữa 2 máy tính trong phòng người ta thường sử dụng loại cáp nào để nối trực tiếp giữa chúng?",
+    "opts": [
+      "Cáp quang",
+      "Cáp đồng trục",
+      "Cáp UTP chéo (crossover)",
+      "Cáp đồng trục chéo"
+    ],
+    "ans": 2,
+    "hint": "Nối trực tiếp 2 máy tính (cùng loại) dùng cáp UTP chéo (crossover).",
+    "id": 12,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 13",
+    "q": "Chuẩn mạng được sử dụng cho mạng LAN có dây là?",
+    "opts": [
+      "IEEE 802.3",
+      "IEEE 802.11",
+      "IEEE 802.15",
+      "IEEE 802.22"
+    ],
+    "ans": 0,
+    "hint": "802.3 là Ethernet có dây; 802.11 là Wi-Fi không dây; 802.15 là Bluetooth/WPAN.",
+    "id": 13,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 14",
+    "q": "Mô hình phân lớp OSI có bao nhiêu lớp :",
+    "opts": [
+      "7",
+      "4",
+      "5",
+      "3"
+    ],
+    "ans": 0,
+    "hint": "OSI gồm 7 lớp: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+    "id": 14,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 15",
+    "q": "Mô hình TCP/IP có bao nhiêu lớp?",
+    "opts": [
+      "7",
+      "4",
+      "3",
+      "5"
+    ],
+    "ans": 1,
+    "hint": "TCP/IP gồm 4 lớp: Network Access, Internet, Transport, Application.",
+    "id": 15,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 16",
+    "q": "Cho biết thiết bị chuyển mạch Switch làm việc ở lớp nào trong mô hình OSI?",
+    "opts": [
+      "Physical",
+      "Data link",
+      "Network",
+      "Transport"
+    ],
+    "ans": 1,
+    "hint": "Switch chuyển tiếp khung tin theo địa chỉ MAC ở lớp Data link (tầng 2).",
+    "id": 16,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 17",
+    "q": "Local Area Network là mạng nào?",
+    "opts": [
+      "Mạng cục bộ",
+      "Mạng diện rộng",
+      "Mạng đô thị",
+      "Mạng internet"
+    ],
+    "ans": 0,
+    "hint": "LAN = Local Area Network = Mạng cục bộ.",
+    "id": 17,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 18",
+    "q": "Mạng cục bộ - LAN là viết tắt của cụm từ nào?",
+    "opts": [
+      "Local Area Network",
+      "Local Asia Networks",
+      "Left Area Networks",
+      "Logic Area Networks"
+    ],
+    "ans": 0,
+    "hint": "LAN = Local Area Network.",
+    "id": 18,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 19",
+    "q": "Tín hiệu truyền trên đường truyền trong mạng cục bộ ở dạng?",
+    "opts": [
+      "Tín hiệu tương tự",
+      "Tín hiệu số được điều chế",
+      "Tín hiệu quang",
+      "Tín hiệu số được mã hóa theo mã đường truyền"
+    ],
+    "ans": 3,
+    "hint": "Trong mạng LAN, tín hiệu số được mã hóa theo mã đường truyền (như Manchester), không qua bộ điều chế tương tự.",
+    "id": 19,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 20",
+    "q": "Mô hình OSI gồm những tầng nào?",
+    "opts": [
+      "Application, Presentation, Session, Transport, Network, Data Link, Physical",
+      "Application, Presentation, Session, Transport, Internet, Data Link, Physical",
+      "Application, Presentation, Session, Transport, Internet, Data, Physical",
+      "Application, Presentation, Session, Transport, Network, Data, Physical"
+    ],
+    "ans": 0,
+    "hint": "OSI dùng tên 'Network' và 'Data Link' (không có 'Internet' như TCP/IP).",
+    "id": 20,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 21",
+    "q": "Thiết bị nào có thể dùng làm thiết bị trung tâm trong mô hình kết nối kiểu hình sao (Star)?",
+    "opts": [
+      "Switch",
+      "Repeater",
+      "NIC",
+      "Modem"
+    ],
+    "ans": 0,
+    "hint": "Switch (hoặc Hub) đặt ở trung tâm của đồ hình sao (Star).",
+    "id": 21,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 22",
+    "q": "Đâu là cách bấm dây theo kiểu nối chéo?",
+    "opts": [
+      "Bấm 1 đầu là chuẩn T568A, đầu còn lại là T568B",
+      "Bấm 1 đầu là chuẩn T568A, đầu còn lại phải là T568A",
+      "Bấm 1 đầu là chuẩn T568B, đầu còn lại phải là T568B",
+      "Sắp vị trí mầu dây ở hai đầu giống nhau và bấm"
+    ],
+    "ans": 0,
+    "hint": "Nối chéo = 1 đầu T568A + 1 đầu T568B (đổi cặp chân 1-3 và 2-6). Hai đầu giống nhau là nối thẳng.",
+    "id": 22,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 23",
+    "q": "Đơn vị dữ liệu PDU (Protocol Data Unit) của giao thức tại lớp Mạng được gọi là ?",
+    "opts": [
+      "Dữ liệu",
+      "Khung",
+      "Gói tin",
+      "Phân đoạn"
+    ],
+    "ans": 2,
+    "hint": "Lớp Mạng (Network) dùng Gói tin (Packet).",
+    "id": 23,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 24",
+    "q": "Đơn vị dữ liệu PDU (Protocol Data Unit) của giao thức tại lớp Ứng dụng được gọi là ?",
+    "opts": [
+      "Dữ liệu",
+      "Khung",
+      "Gói tin",
+      "Phân đoạn"
+    ],
+    "ans": 0,
+    "hint": "Lớp Ứng dụng (Application) dùng Dữ liệu (Data/Message).",
+    "id": 24,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 25",
+    "q": "Đơn vị dữ liệu giao thức PDU (Protocol Data Unit) tại lớp Vận chuyển được gọi là ?",
+    "opts": [
+      "Dữ liệu",
+      "Khung",
+      "Gói tin",
+      "Phân đoạn"
+    ],
+    "ans": 3,
+    "hint": "Lớp Vận chuyển (Transport) dùng Phân đoạn (Segment).",
+    "id": 25,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 26",
+    "q": "Dây cáp mạng LAN thường sử dụng là ?",
+    "opts": [
+      "Cáp đồng trục",
+      "Cáp xoắn đôi",
+      "Cáp quang",
+      "Cáp điện"
+    ],
+    "ans": 1,
+    "hint": "Mạng LAN hiện nay phổ biến nhất là cáp xoắn đôi (UTP/STP).",
+    "id": 26,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 27",
+    "q": "Mạng LAN là một mạng máy tính có phạm vi khoảng ?",
+    "opts": [
+      "100 m",
+      "1 km",
+      "10 km",
+      "100 km"
+    ],
+    "ans": 1,
+    "hint": "Theo giáo trình: LAN ~ 1 km (tòa nhà/công ty); MAN ~ 10 km (thành phố); WAN > 100 km (quốc gia/toàn cầu).",
+    "id": 27,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 28",
+    "q": "PDU viết tắt của từ ?",
+    "opts": [
+      "Protocol Data Unit",
+      "Packet Data Unit",
+      "Packet Datas Unit",
+      "Protocols Data Unit"
+    ],
+    "ans": 0,
+    "hint": "PDU = Protocol Data Unit (Đơn vị dữ liệu giao thức).",
+    "id": 28,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 29",
+    "q": "Lớp nào trong mô hình OSI cung cấp dịch vụ cho người dùng?",
+    "opts": [
+      "Data Link",
+      "Network",
+      "Transport",
+      "Application"
+    ],
+    "ans": 3,
+    "hint": "Tầng 7 Application cung cấp giao diện và dịch vụ trực tiếp cho người dùng.",
+    "id": 29,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 30",
+    "q": "Cho biết khẳng định nào dưới đây là đúng về mô hình mạng Client - Server?",
+    "opts": [
+      "Server đưa ra các yêu cầu để máy Client giải quyết",
+      "Server là một máy chủ tập chung",
+      "Client gửi các yêu cầu để Server phục vụ",
+      "Client có thể yêu cầu mọi thứ từ Server"
+    ],
+    "ans": 2,
+    "hint": "Trong Client – Server, máy khách (Client) gửi yêu cầu và máy chủ (Server) xử lý, phục vụ.",
+    "id": 30,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 31",
+    "q": "Thiết bị nào sau đây được sử dụng tại trung tâm của mạng hình sao:",
+    "opts": [
+      "Switch",
+      "Router",
+      "Port",
+      "Repeater"
+    ],
+    "ans": 0,
+    "hint": "Switch là thiết bị trung tâm điển hình của mạng hình sao.",
+    "id": 31,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 32",
+    "q": "Công nghệ mạng LAN sử dụng phổ biến hiện nay là:",
+    "opts": [
+      "Token Ring",
+      "FDDI",
+      "Ethernet",
+      "ADSL"
+    ],
+    "ans": 2,
+    "hint": "Ethernet (IEEE 802.3) là công nghệ LAN thống trị hiện nay.",
+    "id": 32,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 33",
+    "q": "Mạng máy tính là gì?",
+    "opts": [
+      "Mạng máy tính là tập hợp các thiết bị được kết nối với nhau bằng các phương tiện truyền vật lý và tuân theo chuẩn kiến trúc mạng nhất định",
+      "Mạng máy tính là 02 máy tính nối với nhau qua dây dẫn",
+      "Mạng máy tính là tập hợp các thiết bị được kết nối với nhau theo một kiến trúc mạng nhất duy nhất",
+      "Mạng máy tính là 02 thiết bị được kết nối với nhau theo sơ đồ mạng"
+    ],
+    "ans": 0,
+    "hint": "Định nghĩa đầy đủ gồm: tập hợp thiết bị + phương tiện truyền vật lý + tuân theo chuẩn kiến trúc mạng nhất định.",
+    "id": 33,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 34",
+    "q": "Mạng đô thị - MAN là viết tắt của cụm từ nào?",
+    "opts": [
+      "Metropolitan Area Network",
+      "Media Area Networks",
+      "Module Area Networks",
+      "Metropolitan Asia Networks"
+    ],
+    "ans": 0,
+    "hint": "MAN = Metropolitan Area Network.",
+    "id": 34,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 35",
+    "q": "Mạng diện rộng – WAN là viết tắt của cụm từ nào?",
+    "opts": [
+      "Wep Area Networks",
+      "World Area Networks",
+      "Web Area Networks",
+      "Wide Area Network"
+    ],
+    "ans": 3,
+    "hint": "Cẩn thận bẫy 'World'! WAN = Wide Area Network (Mạng diện rộng).",
+    "id": 35,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 36",
+    "q": "Theo quy mô và khoảng cách địa lý, mạng máy tính được chia thành những loại nào?",
+    "opts": [
+      "LAN, MAN, WAN",
+      "LAN, WAN, WEB",
+      "WEB, HTTP, FTP",
+      "Client - Server"
+    ],
+    "ans": 0,
+    "hint": "Theo quy mô địa lý: LAN (cục bộ), MAN (đô thị), WAN (diện rộng).",
+    "id": 36,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 37",
+    "q": "Chọn đáp án đúng về mạng cục bộ LAN?",
+    "opts": [
+      "Kết nối các máy tính và thiết bị trong một vùng, miền hay quốc gia",
+      "Truyền thông tín hiệu tương tự",
+      "Sử dụng công nghệ Ethernet",
+      "Cung cấp dịch vụ xem phim theo yêu cầu (VoD - Video On Demand)"
+    ],
+    "ans": 2,
+    "hint": "Mạng LAN sử dụng phổ biến công nghệ Ethernet và truyền tín hiệu số.",
+    "id": 37,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 38",
+    "q": "Cho biết giá trị hệ Hexa tương ứng với dãy bít nhị phân: 1101-0010-0101-1011 là:",
+    "opts": [
+      "B25A",
+      "C3D4",
+      "D25B",
+      "EE25"
+    ],
+    "ans": 2,
+    "hint": "Đổi từng cụm 4 bit (8-4-2-1): 1101=13(D), 0010=2, 0101=5, 1011=11(B) -> D25B.",
+    "id": 38,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 39",
+    "q": "Đâu là mô tả đúng về tầng ứng dụng trong mô hình OSI?",
+    "opts": [
+      "Tầng này là giao diện giữa các chương trình ứng dụng của người dùng và mạng",
+      "Tầng này có chức năng thiết lập, quản lý, và kết thúc các phiên thông tin giữa hai thiết bị truyền nhận",
+      "Dữ liệu tại tầng này gọi là segment",
+      "Tầng này quyết định đường đi từ máy tính nguồn đến máy tính đích"
+    ],
+    "ans": 0,
+    "hint": "Tầng Ứng dụng là cầu nối giữa phần mềm người dùng và hệ thống mạng.",
+    "id": 39,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 40",
+    "q": "Đâu là mô tả đúng về tầng mạng trong mô hình OSI?",
+    "opts": [
+      "Tầng này quyết định đường đi cho các gói tin từ máy tính nguồn đến máy tính đích",
+      "Tầng này có chức năng thiết lập, quản lý, và kết thúc các phiên thông tin giữa hai thiết bị truyền nhận",
+      "Dữ liệu tại tầng này gọi là segment",
+      "Tầng này là giao diện giữa các chương trình ứng dụng của người dùng và mạng"
+    ],
+    "ans": 0,
+    "hint": "Tầng Mạng chịu trách nhiệm định địa chỉ IP và định tuyến (quyết định đường đi) cho gói tin.",
+    "id": 40,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 41",
+    "q": "Chọn một đáp án đúng về thiết bị chuyển mạch (switch) thực hiện đóng gói và mở gói theo định dạng?",
+    "opts": [
+      "Packet",
+      "Segment",
+      "Frame",
+      "Bít"
+    ],
+    "ans": 2,
+    "hint": "Switch làm việc ở tầng 2 (Data Link) nên xử lý theo định dạng Frame (khung tin).",
+    "id": 41,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 42",
+    "q": "Thiết bị mạng Hub hoạt động tại lớp nào của mô hình OSI ?",
+    "opts": [
+      "Liên kết dữ liệu",
+      "Trình diễn",
+      "Phiên",
+      "Vật lý"
+    ],
+    "ans": 3,
+    "hint": "Hub hoạt động ở lớp Vật lý (tầng 1), lặp tín hiệu ra mọi cổng.",
+    "id": 42,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 43",
+    "q": "Thiết bị mạng Repeater hoạt động tại lớp nào của mô hình OSI ?",
+    "opts": [
+      "Ứng dụng",
+      "Trình diễn",
+      "Vật lý",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 2,
+    "hint": "Repeater khuếch đại/tái tạo tín hiệu tại lớp Vật lý (tầng 1).",
+    "id": 43,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 44",
+    "q": "Thiết bị mạng Bridge hoạt động tại lớp nào của mô hình OSI ?",
+    "opts": [
+      "Liên kết dữ liệu",
+      "Trình diễn",
+      "Vật lý",
+      "Mạng"
+    ],
+    "ans": 0,
+    "hint": "Bridge (cầu nối) lọc và chuyển tiếp khung theo địa chỉ MAC ở lớp Liên kết dữ liệu (tầng 2).",
+    "id": 44,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 45",
+    "q": "Địa chỉ Vật lý (MAC) của thiết bị bao gồm bao nhiêu bit ?",
+    "opts": [
+      "16",
+      "32",
+      "48",
+      "64"
+    ],
+    "ans": 2,
+    "hint": "Địa chỉ MAC gồm 48 bit (6 byte = 12 ký tự Hexa). IPv4 = 32 bit, Port = 16 bit.",
+    "id": 45,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 46",
+    "q": "Lớp nào dưới đây không có trong mô hình OSI?",
+    "opts": [
+      "Ứng dụng",
+      "Trình diễn",
+      "Phiên",
+      "Truy cập mạng"
+    ],
+    "ans": 3,
+    "hint": "Truy cập mạng (Network Access) là lớp của mô hình TCP/IP, không có trong OSI.",
+    "id": 46,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 47",
+    "q": "Đơn vị đo thông lượng của đường truyền là ?",
+    "opts": [
+      "Bps",
+      "KByte",
+      "Hz",
+      "Gbytes"
+    ],
+    "ans": 0,
+    "hint": "Thông lượng (Throughput) đo tốc độ truyền bit/giây -> bps (bits per second).",
+    "id": 47,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 48",
+    "q": "Đơn vị đo băng thông của đường truyền là ?",
+    "opts": [
+      "Kbps",
+      "KBps",
+      "Hz",
+      "MByte"
+    ],
+    "ans": 2,
+    "hint": "Băng thông (Bandwidth) của kênh truyền tương tự là độ rộng dải tần số -> đơn vị Hz.",
+    "id": 48,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 49",
+    "q": "Thiết bị mạng nào sau đây được sử dụng để kết nối nhiều phân đoạn mạng LAN với nhau?",
+    "opts": [
+      "Hub",
+      "Repeater",
+      "Bridge",
+      "Router"
+    ],
+    "ans": 2,
+    "hint": "Bridge (cầu nối) dùng để ghép nối các phân đoạn mạng LAN ở tầng 2 (tách miền đụng độ).",
+    "id": 49,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 50",
+    "q": "Trình tự đóng gói dữ liệu khi truyền từ máy này đến máy khác là?",
+    "opts": [
+      "Data, frame, packet, segment, bit",
+      "Data, segment, frame, packet, bit",
+      "Data, packet, segment, frame, bit",
+      "Data, segment, packet, frame, bit"
+    ],
+    "ans": 3,
+    "hint": "Mẹo nhớ từ trên xuống: D – S – P – F – B (Data -> Segment -> Packet -> Frame -> Bit).",
+    "id": 50,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 51",
+    "q": "Địa chỉ MAC được sử dụng để?",
+    "opts": [
+      "Lưu trữ thông tin trong máy",
+      "Xác định một NIC trong mạng cục bộ LAN",
+      "Biết địa chỉ nguồn và đích của khung tin",
+      "Kết nối các máy tính và thiết bị thành mạng"
+    ],
+    "ans": 2,
+    "hint": "Theo đáp án chuẩn đề thầy: địa chỉ MAC dùng để biết địa chỉ nguồn và đích của khung tin (Frame).",
+    "id": 51,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 52",
+    "q": "Mạng máy tính gồm những thành phần nào?",
+    "opts": [
+      "Các thiết bị, phương tiện truyền vật lý",
+      "Phương tiện truyền vật lý, kiến trúc mạng",
+      "Kiến trúc mạng, các thiết bị",
+      "Các thiết bị, phương tiện truyền vật lý, kiến trúc mạng và các giao thức"
+    ],
+    "ans": 3,
+    "hint": "Đầy đủ 4 thành phần: thiết bị + phương tiện truyền vật lý + kiến trúc mạng + các giao thức.",
+    "id": 52,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 53",
+    "q": "Để kiểm tra việc kết nối của hai thiết bị trong mạng ta cần?",
+    "opts": [
+      "Cài đặt phần mềm kết nối mạng trên hai host",
+      "Sử dụng lệnh ipconfig để kiểm tra",
+      "Sử dụng lệnh ping để kiểm tra",
+      "Dùng đồng hồ điện tử đo thông mạch ở hai host"
+    ],
+    "ans": 2,
+    "hint": "Lệnh ping (giao thức ICMP) kiểm tra thông suốt giữa hai máy trong mạng.",
+    "id": 53,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 54",
+    "q": "Đâu là mô tả đúng về Metropolitan Area Networks?",
+    "opts": [
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một thành phố",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một công ty vừa và nhỏ",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một quốc gia",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một tòa nhà"
+    ],
+    "ans": 0,
+    "hint": "MAN = mạng đô thị (phạm vi một thành phố).",
+    "id": 54,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 55",
+    "q": "Đâu là mô tả đúng về Wide Area Networks?",
+    "opts": [
+      "là một hệ thống mạng hoạt động trên phạm vi một quốc gia hoặc trên toàn cầu",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một thành phố",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một tòa nhà",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một công ty vừa và nhỏ"
+    ],
+    "ans": 0,
+    "hint": "WAN = mạng diện rộng (quốc gia hoặc toàn cầu).",
+    "id": 55,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 56",
+    "q": "Đâu là mô tả đúng về Local Area Networks?",
+    "opts": [
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một công ty",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một thành phố",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong một quốc gia",
+      "là một hệ thống mạng máy tính có quy mô trong phạm vi trong toàn cầu"
+    ],
+    "ans": 0,
+    "hint": "LAN = mạng cục bộ (trong một phòng, tòa nhà hoặc một công ty).",
+    "id": 56,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 57",
+    "q": "Circuit Switched Networks là loại mạng nào?",
+    "opts": [
+      "Mạng chuyển mạch kênh",
+      "Mạng chuyển mạch gói",
+      "Mạng cục bộ",
+      "Mạng toàn cầu"
+    ],
+    "ans": 0,
+    "hint": "Circuit Switched = Chuyển mạch kênh (như mạng điện thoại cố định); Packet Switched = Chuyển mạch gói.",
+    "id": 57,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 58",
+    "q": "Mô hình OSI là mô hình được công bố vào năm nào?",
+    "opts": [
+      "1984",
+      "1977",
+      "2000",
+      "1997"
+    ],
+    "ans": 0,
+    "hint": "Nhớ cặp mốc: ISO ĐỀ XUẤT năm 1977 -> CÔNG BỐ chính thức năm 1984.",
+    "id": 58,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 59",
+    "q": "Mô hình OSI là mô hình được ISO đề xuất từ năm nào?",
+    "opts": [
+      "1977",
+      "1984",
+      "2000",
+      "1997"
+    ],
+    "ans": 0,
+    "hint": "ISO bắt đầu đề xuất năm 1977 và công bố năm 1984.",
+    "id": 59,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 60",
+    "q": "Thiết bị nào có chức năng chuyển đổi tín hiệu số (digital) thành tín hiệu tương tự (analog)?",
+    "opts": [
+      "Modem",
+      "Hub",
+      "Repeater",
+      "NIC"
+    ],
+    "ans": 0,
+    "hint": "Modem = Modulator (điều chế số->tương tự) + Demodulator (giải điều chế tương tự->số).",
+    "id": 60,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 61",
+    "q": "Thiết bị số 1 trong sơ đồ [Máy tính (Digital) -> Thiết bị 1 -> (Analog) Telephone System -> (Analog) -> Thiết bị -> (Digital) Máy tính] là thiết bị nào?",
+    "opts": [
+      "Modem",
+      "Hub",
+      "Repeater",
+      "NIC"
+    ],
+    "ans": 0,
+    "hint": "Thiết bị nằm giữa tín hiệu Digital của máy tính và tín hiệu Analog của đường điện thoại là Modem.",
+    "id": 61,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 62",
+    "q": "STP là viết tắt của cụm từ nào?",
+    "opts": [
+      "Shield Twisted Pair",
+      "Shield Twisted Protocol",
+      "Unshielded Twisted Protocol",
+      "Unshielded Twisted Pair"
+    ],
+    "ans": 0,
+    "hint": "STP = Shield(ed) Twisted Pair (cáp xoắn đôi có bọc chống nhiễu); UTP = Unshielded Twisted Pair.",
+    "id": 62,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 63",
+    "q": "Cho biết đáp án nào dưới đây là đúng về mô hình mạng Client - Server?",
+    "opts": [
+      "Server đưa ra các yêu cầu để máy Client giải quyết",
+      "Server là một máy chủ tập trung",
+      "Client gửi các yêu cầu để Server phục vụ",
+      "Client có thể yêu cầu mọi thứ từ Server"
+    ],
+    "ans": 2,
+    "hint": "Client gửi yêu cầu, Server xử lý và trả kết quả.",
+    "id": 63,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 64",
+    "q": "Cho biết giá trị hệ Hexa tương ứng với dãy bít nhị phân: 1101-0010-0101-1011 là:",
+    "opts": [
+      "B25A",
+      "C3D4",
+      "D25B",
+      "EE25"
+    ],
+    "ans": 2,
+    "hint": "1101=D, 0010=2, 0101=5, 1011=B -> D25B.",
+    "id": 64,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 65",
+    "q": "Chọn đáp án đúng nhất khi thiết kế mạng cục bộ LAN, các kỹ sư thiết kế có thể sử dụng:",
+    "opts": [
+      "Đồ hình tuyến (Topology Bus)",
+      "Đồ hình sao (Topology Star)",
+      "Đồ hình vòng (Topology Ring)",
+      "Kết hợp linh hoạt các đồ hình trên"
+    ],
+    "ans": 3,
+    "hint": "Trong thực tế các kỹ sư có thể kết hợp linh hoạt Bus, Star, Ring.",
+    "id": 65,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 66",
+    "q": "Chọn đáp án đúng nhất về mô hình mạng OSI?",
+    "opts": [
+      "Chứa các giao thức duy trì hoạt động mạng",
+      "Dành cho các nhà sản xuất phần cứng, phần mềm mạng tham chiếu",
+      "Được tổ chức tiêu chuẩn hóa quốc tế ISO đề xuất",
+      "Hỗ trợ các nhà nghiên cứu về mạng"
+    ],
+    "ans": 1,
+    "hint": "OSI là mô hình THAM CHIẾU cho các nhà sản xuất phần cứng, phần mềm mạng (không trực tiếp triển khai giao thức cụ thể như TCP/IP).",
+    "id": 66,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 67",
+    "q": "Chọn đáp án không đúng về mạng Internet?",
+    "opts": [
+      "Sử dụng kỹ thuật chuyển mạch gói (Packet Switched)",
+      "Truyền thông tín hiệu số thông qua bộ điều chế",
+      "Sử dụng bộ giao thức TCP/IP để duy trì hoạt động truyền thông dữ liệu",
+      "Cung cấp các dịch vụ truyền thông giữa các đối tác trên toàn thế giới"
+    ],
+    "ans": 1,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Theo ngân hàng đề, câu sai là 'Truyền thông tín hiệu số thông qua bộ điều chế'.",
+    "id": 67,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 68",
+    "q": "Cho biết giá trị hệ thập phân tương ứng với dãy bít nhị phân: 10110011 là:",
+    "opts": [
+      "179",
+      "192",
+      "224",
+      "263"
+    ],
+    "ans": 0,
+    "hint": "Cộng theo 128-64-32-16-8-4-2-1: 128 + 32 + 16 + 2 + 1 = 179.",
+    "id": 68,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 69",
+    "q": "Chọn đáp án không đúng về mô hình mạng TCP/IP?",
+    "opts": [
+      "Chứa đầy đủ các lớp và các giao thức mạng như mô hình OSI",
+      "Các giao thức được cài đặt và triển khai sau khi có mô hình",
+      "Đã được chuẩn hóa và được sử dụng phổ biến trong mạng Internet trên toàn thế giới",
+      "Ứng dụng kỹ thuật chuyển mạch gói trong truyền thông (packet switched) Internet"
+    ],
+    "ans": 0,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': TCP/IP chỉ có 4 lớp (gộp gọn lại), không chứa đầy đủ 7 lớp như OSI.",
+    "id": 69,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 70",
+    "q": "Chọn khẳng định đúng nhất về nhiệm vụ của lớp vật lý trong mô hình OSI",
+    "opts": [
+      "Xác định đường kết nối giữa các hệ thống đầu cuối",
+      "Mã hóa các bít (tín hiệu) nhị phân để truyền qua đường truyền vật lý",
+      "Thiết lập địa chỉ vật lý, đồ hình mạng và truy nhập kênh truyền",
+      "Định nghĩa phương thức truyền thông giữa các hệ thống đầu cuối"
+    ],
+    "ans": 1,
+    "hint": "Lớp Vật lý mã hóa và truyền các bit nhị phân lên môi trường truyền vật lý.",
+    "id": 70,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 71",
+    "q": "Chọn các khẳng định đúng về băng thông (bandwidth) kênh truyền?",
+    "opts": [
+      "Là độ rộng của dải tần số (miền tần số giới hạn thấp và tần số giới hạn cao) mà kênh truyền đó cung cấp",
+      "Phụ thuộc vào chiều dài của cáp truyền",
+      "Bị ảnh hưởng bởi nhiễu trên đường truyền",
+      "Có đơn vị tính bằng Decibel (dB)"
+    ],
+    "ans": 0,
+    "hint": "Băng thông là độ rộng dải tần số (f_max - f_min), tính bằng Hz.",
+    "id": 71,
+    "hot": false
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 72",
+    "q": "Cho biết nhiễu có tác động gì đến tín hiệu truyền trên kênh?",
+    "opts": [
+      "Làm giảm chất lượng tín hiệu nhận ở máy thu",
+      "Làm giảm cường độ tín hiệu truyền trên kênh truyền",
+      "Làm giảm tốc độ truyền tín hiệu trên kênh truyền",
+      "Làm sai lệch tín hiệu ở máy thu"
+    ],
+    "ans": 3,
+    "hint": "Ghi nhớ đáp án chuẩn của đề: Nhiễu làm SAI LỆCH tín hiệu ở máy thu (suy hao mới làm giảm cường độ).",
+    "id": 72,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 73",
+    "q": "Chọn khẳng định đúng nhất về tín hiệu truyền thông trên môi trường Internet?",
+    "opts": [
+      "Tín hiệu số được điều chế thành tín hiệu quang trước khi truyền",
+      "Tín hiệu tương tự được giải điều chế thành tín hiệu số",
+      "Tín hiệu số được điều chế thành tín hiệu tương tự",
+      "Tín hiệu số được đưa thẳng ra kênh truyền"
+    ],
+    "ans": 3,
+    "hint": "Ghi nhớ đáp án chuẩn của đề: Tín hiệu số được đưa thẳng ra kênh truyền.",
+    "id": 73,
+    "hot": true
+  },
+  {
+    "ch": 1,
+    "code": "C1-Câu 74",
+    "q": "Chọn khẳng định không đúng về quy định đấu nối cho chuẩn T568A và T568B với đầu nối RJ-45?",
+    "opts": [
+      "Hai chuẩn giống và khác nhau ở hai cặp bít 1-3 và 2-8",
+      "Hai chuẩn giống và khác nhau ở hai cặp bít 1-3 và 2-6",
+      "Hai đầu bấm giống nhau để kết nối hai thiết bị khác kiểu nhau",
+      "Hai đầu bấm khác nhau để kết nối hai thiết bị giống kiểu nhau"
+    ],
+    "ans": 0,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': T568A và T568B đổi nhau ở cặp chân 1-3 và 2-6 (chứ không phải 2-8!).",
+    "id": 74,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 63",
+    "q": "Thiết bị mạng Switch hoạt động tại lớp nào của mô hình OSI?",
+    "opts": [
+      "Vật lý",
+      "Liên kết dữ liệu",
+      "Mạng",
+      "Giao vận"
+    ],
+    "ans": 1,
+    "hint": "Switch làm việc ở lớp Liên kết dữ liệu (tầng 2), xử lý Frame và địa chỉ MAC.",
+    "id": 75,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 64",
+    "q": "Đơn vị thông tin ở tầng liên kết dữ liệu được gọi là:",
+    "opts": [
+      "Bit",
+      "Frame",
+      "Packet",
+      "Segment"
+    ],
+    "ans": 1,
+    "hint": "Tầng 2 (Data Link) dùng đơn vị Frame (khung tin).",
+    "id": 76,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 65",
+    "q": "Phát biểu nào sau đây là đúng với địa chỉ MAC?",
+    "opts": [
+      "Bao gồm 32 bít",
+      "Bao gồm 48 bít",
+      "Bao gồm 64 bít",
+      "Bao gồm 128 bít"
+    ],
+    "ans": 1,
+    "hint": "Địa chỉ MAC dài 48 bit (6 byte), ghi cố định trên card mạng NIC.",
+    "id": 77,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 66",
+    "q": "Trong mô hình OSI, tầng nào gồm 2 tầng con là LLC (Logical Link Control) và MAC (Media Access Control)?",
+    "opts": [
+      "Physical",
+      "Data link",
+      "Network",
+      "Transport"
+    ],
+    "ans": 1,
+    "hint": "Tầng Data link chia làm 2 tầng con: LLC (phía trên) và MAC (phía dưới).",
+    "id": 78,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 67",
+    "q": "Thiết bị mạng bridge làm việc ở tầng nào trong mô hình OSI?",
+    "opts": [
+      "Physical",
+      "Data link",
+      "Network",
+      "Transport"
+    ],
+    "ans": 1,
+    "hint": "Bridge (cầu nối) hoạt động ở tầng Data link (tầng 2), giống Switch.",
+    "id": 79,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 68",
+    "q": "Thiết bị nào dùng để khuếch đại tín hiệu trên các đoạn cáp dài?",
+    "opts": [
+      "Switch",
+      "Bridge",
+      "Repeater",
+      "Router"
+    ],
+    "ans": 2,
+    "hint": "Repeater hoạt động ở tầng Vật lý dùng để khuếch đại và tái tạo tín hiệu.",
+    "id": 80,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 69",
+    "q": "Kiểu truyền dẫn nào tại một thời điểm, thiết bị có thể vừa phát vừa thu?",
+    "opts": [
+      "Simplex",
+      "Half-Duplex",
+      "Full-Duplex",
+      "Sim-Duplex"
+    ],
+    "ans": 2,
+    "hint": "Full-Duplex (song công toàn phần): vừa phát vừa thu đồng thời. Half-Duplex: luân phiên (bộ đàm). Simplex: 1 chiều.",
+    "id": 81,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 70",
+    "q": "Truyền thông từ máy tính đến máy in thuộc kiểu truyền dẫn nào?",
+    "opts": [
+      "Simplex",
+      "Half-Duplex",
+      "Full-Duplex",
+      "Sim-Duplex"
+    ],
+    "ans": 0,
+    "hint": "Máy tính -> máy in (hay truyền hình analog) là truyền một chiều: Simplex.",
+    "id": 82,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 71",
+    "q": "CSMA/CD là viết tắt của cụm từ nào dưới đây?",
+    "opts": [
+      "Carrier Sense Multimedia Access with Collision Detection",
+      "Carrier Sense Multiple Access with Collision Detection",
+      "Carrier Sense Multiple Access with Collision Avoidance",
+      "Carrier Signal Multiple Access with Collision Detection"
+    ],
+    "ans": 1,
+    "hint": "Nhớ kỹ: Multiple (đa truy nhập), KHÔNG phải Multimedia; Detection (CD), không phải Avoidance (CA).",
+    "id": 83,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 72",
+    "q": "CSMA/CD được cải tiến từ phương pháp nào dưới đây?",
+    "opts": [
+      "CSMA/CA",
+      "CSMA",
+      "Token Ring",
+      "Token Bus"
+    ],
+    "ans": 1,
+    "hint": "CSMA/CD (Ethernet) được cải tiến trực tiếp từ CSMA (bổ sung phát hiện đụng độ CD).",
+    "id": 84,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 73",
+    "q": "Giao thức nào sử dụng cơ chế thẻ bài?",
+    "opts": [
+      "CSMA/CD",
+      "CSMA/CA",
+      "Token Ring",
+      "Ethernet"
+    ],
+    "ans": 2,
+    "hint": "Token = Thẻ bài -> Token Ring (và Token Bus) dùng cơ chế chuyển thẻ bài.",
+    "id": 85,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 74",
+    "q": "Trong cơ chế thẻ bài, thẻ bài được dùng để?",
+    "opts": [
+      "Xác định nút đang giữ thẻ bài được quyền truyền dữ liệu trong mạng",
+      "Kiểm tra lỗi đường truyền theo mã CRC",
+      "Phát hiện đụng độ khi hai trạm cùng gửi",
+      "Định tuyến gói tin giữa các mạng LAN"
+    ],
+    "ans": 0,
+    "hint": "Trạm nào giữ thẻ bài (Token) mới có quyền truyền dữ liệu, giúp tránh đụng độ.",
+    "id": 86,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 75",
+    "q": "Trong sơ đồ các trạm A-B-C-D-E-F-G-H đấu nối vật lý vào một đường trục thẳng nhưng thẻ bài truyền theo vòng nét đứt A → B → ... → H → A ('Đường truyền vật lý' và 'Vòng logic'), hình này mô tả giao thức nào?",
+    "opts": [
+      "Token Ring",
+      "Token Bus",
+      "CSMA/CD",
+      "Ethernet"
+    ],
+    "ans": 1,
+    "hint": "Vật lý dạng trục thẳng (Bus) + thẻ bài đi theo vòng logic = Token Bus (IEEE 802.4).",
+    "id": 87,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 76",
+    "q": "Giao thức truy cập đường truyền Token Bus thường được sử dụng trong mạng hình gì?",
+    "opts": [
+      "Sao (Star)",
+      "Vòng (Ring)",
+      "Tuyến (Bus)",
+      "Lưới (Mesh)"
+    ],
+    "ans": 2,
+    "hint": "Token Bus dùng trên cấu trúc vật lý dạng Tuyến (Bus).",
+    "id": 88,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 77",
+    "q": "Packet Switched là loại mạng nào?",
+    "opts": [
+      "Mạng chuyển mạch kênh",
+      "Mạng chuyển mạch gói",
+      "Mạng chuyển mạch thông điệp",
+      "Mạng cục bộ"
+    ],
+    "ans": 1,
+    "hint": "Packet = gói -> Packet Switched = Mạng chuyển mạch gói.",
+    "id": 89,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 78",
+    "q": "Switch dựa vào đâu để quyết định khung tin nào đi ra port nào nhằm tránh tình trạng giảm băng thông khi số máy trạm trong mạng tăng lên?",
+    "opts": [
+      "Địa chỉ nguồn của khung dữ liệu",
+      "Bảng địa chỉ MAC",
+      "Bảng định tuyến IP",
+      "Số hiệu cổng TCP/UDP"
+    ],
+    "ans": 1,
+    "hint": "Switch tra cứu Bảng địa chỉ MAC (MAC Table) để đẩy khung ra đúng port đích.",
+    "id": 90,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 79",
+    "q": "Giao thức CSMA/CD được dùng để:",
+    "opts": [
+      "Định tuyến gói tin trên Internet",
+      "Điều khiển quá trình gửi khung ra kênh truyền",
+      "Phân giải địa chỉ IP thành MAC",
+      "Mã hóa dữ liệu trước khi truyền"
+    ],
+    "ans": 1,
+    "hint": "CSMA/CD thuộc tầng con MAC dùng để điều khiển truy nhập và gửi khung ra kênh truyền chung.",
+    "id": 91,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 80",
+    "q": "Truyền hình analog là một ví dụ của kiểu truyền dẫn nào?",
+    "opts": [
+      "Simplex",
+      "Half-Duplex",
+      "Full-Duplex",
+      "Multiplex"
+    ],
+    "ans": 0,
+    "hint": "Đài phát hình chỉ phát 1 chiều đến tivi -> Simplex.",
+    "id": 92,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 81",
+    "q": "Giao thức nào sử dụng vòng tròn logic?",
+    "opts": [
+      "Token Ring",
+      "Token Bus",
+      "CSMA/CD",
+      "ALOHA"
+    ],
+    "ans": 1,
+    "hint": "Đừng nhầm với Token Ring! Token Ring là vòng vật lý; Token Bus mới tạo 'vòng tròn logic' trên đường trục Bus.",
+    "id": 93,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 82",
+    "q": "Lớp nào dưới đây có trong mô hình TCP/IP?",
+    "opts": [
+      "Phiên",
+      "Trình diễn",
+      "Giao vận",
+      "Vật lý"
+    ],
+    "ans": 2,
+    "hint": "TCP/IP gồm 4 lớp: Ứng dụng, Giao vận (Transport), Internet, Truy cập mạng.",
+    "id": 94,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 83",
+    "q": "Đơn vị thông tin ở tầng mạng được gọi là:",
+    "opts": [
+      "Bit",
+      "Frame",
+      "Packet",
+      "Segment"
+    ],
+    "ans": 2,
+    "hint": "Tầng Mạng (Network) dùng Packet (gói tin).",
+    "id": 95,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 84",
+    "q": "Giá trị của `11101101` ở cơ số 2 trong cơ số 16 là?",
+    "opts": [
+      "EC",
+      "ED",
+      "FD",
+      "DE"
+    ],
+    "ans": 1,
+    "hint": "Tách 2 cụm 4 bit: 1110 = 8+4+2 = 14 (E); 1101 = 8+4+1 = 13 (D) -> ED.",
+    "id": 96,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 85",
+    "q": "Địa chỉ Multicast được dùng để?",
+    "opts": [
+      "Xác định một thực thể trên mạng",
+      "Xác định một nhóm các thực thể",
+      "Xác định toàn bộ các thiết bị trong mạng",
+      "Xác định toàn bộ các thiết bị trong tất cả các mạng"
+    ],
+    "ans": 1,
+    "hint": "Unicast = 1 máy | Multicast = 1 NHÓM máy | Broadcast = TOÀN BỘ máy trong mạng.",
+    "id": 97,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 86",
+    "q": "Địa chỉ Unicast được dùng để?",
+    "opts": [
+      "Xác định một thực thể trên mạng",
+      "Xác định một nhóm các thực thể",
+      "Xác định toàn bộ các thiết bị trong mạng",
+      "Xác định cổng dịch vụ trên máy"
+    ],
+    "ans": 0,
+    "hint": "Uni = 1 -> Unicast gửi đến đúng 1 thực thể duy nhất.",
+    "id": 98,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 87",
+    "q": "Địa chỉ Broadcast được dùng để?",
+    "opts": [
+      "Xác định một thực thể trên mạng",
+      "Xác định một nhóm các thực thể",
+      "Xác định toàn bộ các thiết bị trong mạng",
+      "Xác định toàn bộ các thiết bị trong tất cả các mạng"
+    ],
+    "ans": 2,
+    "hint": "Broadcast gửi quảng bá đến toàn bộ thiết bị trong CÙNG một mạng (Router chặn Broadcast, không gửi sang tất cả các mạng).",
+    "id": 99,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 88",
+    "q": "Trong mạng LAN, thiết bị chuyển mạch dựa vào thông số nào để chuyển tiếp dữ liệu?",
+    "opts": [
+      "Địa chỉ IP",
+      "Địa chỉ MAC",
+      "Số cổng Port",
+      "Tên miền DNS"
+    ],
+    "ans": 1,
+    "hint": "Switch chuyển tiếp khung tin trong LAN dựa vào địa chỉ MAC đích.",
+    "id": 100,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 89",
+    "q": "Khi nào thì Switch nhận khung vào một cổng và chuyển tiếp ra tất cả các cổng còn lại?",
+    "opts": [
+      "Địa chỉ MAC đích là địa chỉ quảng bá FF:FF:FF:FF:FF:FF",
+      "Địa chỉ IP đích là địa chỉ Multicast",
+      "Địa chỉ MAC nguồn là 00:00:00:00:00:00",
+      "Khung dữ liệu bị lỗi kiểm tra CRC"
+    ],
+    "ans": 0,
+    "hint": "Khi MAC đích là địa chỉ Broadcast FF:FF:FF:FF:FF:FF (hoặc chưa có trong bảng MAC), Switch sẽ flood ra mọi cổng còn lại.",
+    "id": 101,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 90",
+    "q": "Trong các thiết bị mạng sau, thiết bị mạng nào có độ trễ thấp nhất?",
+    "opts": [
+      "Hub",
+      "Switch",
+      "Bridge",
+      "Router"
+    ],
+    "ans": 0,
+    "hint": "Hub chỉ khuếch đại và lặp tín hiệu điện ở tầng 1, không xử lý tiêu đề hay kiểm tra lỗi nên độ trễ thấp nhất.",
+    "id": 102,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 91",
+    "q": "Cho biết địa chỉ MAC có độ dài bằng?",
+    "opts": [
+      "16 bits",
+      "32 bits",
+      "48 bits",
+      "64 bits"
+    ],
+    "ans": 2,
+    "hint": "Địa chỉ MAC có độ dài 48 bits (6 byte).",
+    "id": 103,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 92",
+    "q": "Chuỗi số `00-08-ac-41-5d-9f` của hệ 16 có thể là:",
+    "opts": [
+      "Địa chỉ IPv4",
+      "Địa chỉ IPv6",
+      "Địa chỉ vật lý của NIC",
+      "Địa chỉ cổng TCP"
+    ],
+    "ans": 2,
+    "hint": "6 cặp số hệ 16 (6 byte = 48 bit) phân tách bằng dấu '-' là địa chỉ vật lý MAC của card mạng NIC.",
+    "id": 104,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 93",
+    "q": "Đâu là mô tả đúng về Circuit Switched Networks?",
+    "opts": [
+      "Trước khi trao đổi thông tin, hệ thống sẽ thiết lập kết nối giữa 2 thực thể bằng một đường truyền vật lý",
+      "Thông điệp (Message) của người dùng được chia thành nhiều gói nhỏ có độ dài quy định",
+      "Các gói tin có thể đi theo nhiều tuyến đường khác nhau để tới đích",
+      "Băng thông đường truyền được chia sẻ tự động ngay khi hai bên ngừng gửi"
+    ],
+    "ans": 0,
+    "hint": "Chuyển mạch kênh (Circuit Switched) thiết lập trước một kênh truyền vật lý cố định dành riêng giữa 2 bên.",
+    "id": 105,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 94",
+    "q": "Đâu là mô tả đúng về Packet Switched?",
+    "opts": [
+      "Trước khi truyền phải thiết lập một đường truyền vật lý cố định",
+      "Thông điệp (Message) của người dùng được chia thành nhiều gói nhỏ có độ dài quy định",
+      "Khi cả hai không còn thông tin để truyền, kênh truyền vẫn được duy trì kể cả khi các thực thể khác có nhu cầu",
+      "Chỉ được sử dụng trong mạng điện thoại cố định analog"
+    ],
+    "ans": 1,
+    "hint": "Chuyển mạch gói (Packet Switched) cắt thông điệp thành nhiều gói nhỏ độc lập để truyền chung trên mạng.",
+    "id": 106,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 95",
+    "q": "Độ dài gói tin cực đại – MTU là viết tắt của cụm từ nào?",
+    "opts": [
+      "Maximum Telecom Unit",
+      "Maximum Transfer Unit",
+      "Minimum Transfer Unit",
+      "Maximum Transport Unit"
+    ],
+    "ans": 1,
+    "hint": "Theo ngân hàng đề trường: MTU = Maximum Transfer Unit (hoặc Maximum Transmission Unit).",
+    "id": 107,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 96",
+    "q": "Đâu là mô tả đúng về độ dài gói tin cực đại – MTU?",
+    "opts": [
+      "MTU trong tất cả các loại mạng đều giống nhau",
+      "MTU trong các mạng khác nhau là khác nhau",
+      "MTU trong các mạng giống nhau là phải khác nhau",
+      "MTU luôn cố định là 64 byte"
+    ],
+    "ans": 1,
+    "hint": "Mỗi công nghệ mạng khác nhau có giá trị MTU khác nhau (ví dụ Ethernet thường là 1500 byte).",
+    "id": 108,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 97",
+    "q": "Theo phương thức chuyển mạch, mạng máy tính được phân loại thành những mạng nào?",
+    "opts": [
+      "LAN, MAN, WAN",
+      "Client - Server và Peer to Peer",
+      "Mạng chuyển mạch kênh, Mạng chuyển mạch gói",
+      "Mạng có dây và Mạng không dây"
+    ],
+    "ans": 2,
+    "hint": "Theo phương thức chuyển mạch: Chuyển mạch kênh (Circuit Switched) và Chuyển mạch gói (Packet Switched).",
+    "id": 109,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 98",
+    "q": "Đâu là mô tả đúng về độ dài gói tin cực đại – MTU?",
+    "opts": [
+      "Có kích thước cố định cho mọi chuẩn mạng",
+      "Có kích thước khác nhau phụ thuộc vào các chuẩn mạng LAN",
+      "Chỉ áp dụng cho tầng Ứng dụng",
+      "Là tốc độ tối đa của đường truyền tính bằng Mbps"
+    ],
+    "ans": 1,
+    "hint": "Kích thước MTU khác nhau tùy thuộc vào từng chuẩn mạng.",
+    "id": 110,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 99",
+    "q": "Đâu là mô tả đúng nhất về mô hình TCP/IP?",
+    "opts": [
+      "Được công bố sau mô hình OSI",
+      "Có thể thêm, bớt một lớp tùy ý",
+      "Được các nhà sản xuất phần cứng và phần mềm tham khảo",
+      "Chứa tập các giao thức hỗ trợ truyền thông Internet"
+    ],
+    "ans": 3,
+    "hint": "TCP/IP chứa bộ giao thức thực tế duy trì Internet (còn 'tham chiếu cho nhà sản xuất' là mô tả của OSI).",
+    "id": 111,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 100",
+    "q": "Trong giao thức CSMA/CD, khi nhận được tín hiệu 'bận' thì trạm thực hiện một trong mấy giải thuật 'chờ'?",
+    "opts": [
+      "Không 'chờ' mà gửi ngay",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": 2,
+    "hint": "Có 3 giải thuật chờ trong CSMA: 1-persistent, non-persistent và p-persistent.",
+    "id": 112,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 101",
+    "q": "Giao thức nào có giải thuật bổ sung/loại bỏ một trạm khỏi vòng logic?",
+    "opts": [
+      "CSMA/CD",
+      "Token Ring",
+      "Token Bus",
+      "Ethernet"
+    ],
+    "ans": 2,
+    "hint": "Token Bus chạy trên vòng logic nên có giải thuật thêm/bớt trạm vào vòng logic.",
+    "id": 113,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 102",
+    "q": "Trong giao thức CSMA/CD, khi nút gửi phát hiện thấy kênh truyền có đụng độ nó thực hiện?",
+    "opts": [
+      "Tiếp tục truyền cho hết khung dữ liệu",
+      "Truyền thêm một chuỗi bít 'nhồi' để các nút khác đều biết kênh truyền đang có đụng độ",
+      "Tắt card mạng và khởi động lại thiết bị",
+      "Chuyển sang dùng thẻ bài Token"
+    ],
+    "ans": 1,
+    "hint": "Khi có đụng độ, trạm phát tín hiệu nghẽn (Jam signal – chuỗi bit nhồi) rồi ngừng và chạy Back-off.",
+    "id": 114,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 103",
+    "q": "Để có thể phát hiện xung đột, giao thức CSMA/CD sử dụng quy tắc nào?",
+    "opts": [
+      "Chỉ lắng nghe kênh truyền trước khi truyền, không nghe trong lúc truyền",
+      "Khi một trạm đang truyền, nó vẫn tiếp tục 'nghe' đường truyền",
+      "Yêu cầu Router cấp phép trước khi phát khung",
+      "Gửi gói tin thăm dò RTS/CTS trước khi truyền"
+    ],
+    "ans": 1,
+    "hint": "CD (Collision Detection) nghĩa là vừa truyền vừa tiếp tục lắng nghe đường truyền để phát hiện đụng độ.",
+    "id": 115,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 104",
+    "q": "Thiết bị mạng nào sau đây có thể đọc được gói tin (packet) ở tầng mạng?",
+    "opts": [
+      "Hub",
+      "Repeater",
+      "Bridge",
+      "Router"
+    ],
+    "ans": 3,
+    "hint": "Router hoạt động ở tầng 3 (Network) nên đọc được gói tin Packet và địa chỉ IP.",
+    "id": 116,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 105",
+    "q": "Chọn khẳng định không đúng về nhiệm vụ của lớp liên kết dữ liệu trong mô hình OSI?",
+    "opts": [
+      "Điều khiển quá trình truy nhập môi trường truyền",
+      "Cung cấp dịch vụ kiểm tra sửa sai theo CRC-32 bít",
+      "Cung cấp dịch vụ vận chuyển các khung dữ liệu (data frames) tin cậy",
+      "Cung cấp dịch vụ quản lý hoạt động mạng dựa vào địa chỉ MAC"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Quản lý hoạt động mạng là nhiệm vụ của tầng Ứng dụng (SNMP), không phải lớp Liên kết dữ liệu.",
+    "id": 117,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 106",
+    "q": "Chọn khẳng định không đúng về địa chỉ MAC?",
+    "opts": [
+      "Có độ dài 48 bit",
+      "Chứa thông tin về nhà sản xuất NIC",
+      "Được ghi cố định trên card mạng NIC",
+      "Được sử dụng trong các gói dữ liệu như: Frame, Packet và ICMP"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Địa chỉ MAC chỉ nằm trong Frame (tầng 2), KHÔNG nằm trong Packet hay ICMP (tầng 3).",
+    "id": 118,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 107",
+    "q": "Chọn khẳng định không đúng về phương pháp kiểm tra dư thừa theo chu kỳ (CRC) ở lớp liên kết dữ liệu?",
+    "opts": [
+      "Cần có một đa thức sinh chung ở cả bên truyền và bên nhận",
+      "Các nút nhận khung đều phải tính toán lại mã CRC để kiểm tra",
+      "Dùng để phát hiện lỗi bit xảy ra trên đường truyền",
+      "Khung dữ liệu sẽ được truyền lại nếu nút nhận phát hiện ra sai"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Khi phát hiện lỗi CRC ở lớp Liên kết dữ liệu (Ethernet), khung lỗi bị HỦY BỎ chứ lớp 2 không tự truyền lại.",
+    "id": 119,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 108",
+    "q": "Hoạt động của giao thức đa truy nhập cảm nhận sóng mang phát hiện đụng độ (CSMA/CD) không có sự kết hợp của:",
+    "opts": [
+      "Thuật toán CSMA",
+      "Kỹ thuật phát hiện đụng độ (nghe) trong khi truyền 'colission detection - while - transmit'",
+      "Kỹ thuật tránh đụng độ trong khi truyền 'colission avoidance - while - transmit'",
+      "Thuật toán chờ ngẫu nhiên Back-off khi xảy ra đụng độ"
+    ],
+    "ans": 2,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG': CSMA/CD là Phát hiện đụng độ (CD), KHÔNG dùng Tránh đụng độ (CA – đó là của Wi-Fi CSMA/CA).",
+    "id": 120,
+    "hot": true
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 109",
+    "q": "Cho biết khẳng định nào dưới đây không đúng về chuẩn mạng cục bộ Ethernet?",
+    "opts": [
+      "Sử dụng phương thức truy nhập đường truyền CSMA/CD",
+      "Đóng gói dữ liệu thành các khung tin (Frame)",
+      "Sử dụng địa chỉ vật lý MAC 48 bit",
+      "Cung cấp dịch vụ truyền gói dữ liệu cho lớp mạng không kết nối"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Theo đáp án ngân hàng câu hỏi C2 của thầy, câu không đúng là 'Cung cấp dịch vụ truyền gói dữ liệu cho lớp mạng không kết nối'.",
+    "id": 121,
+    "hot": false
+  },
+  {
+    "ch": 2,
+    "code": "C2-Câu 110",
+    "q": "Chọn giải thuật không được sử dụng trong thuật toán CSMA?",
+    "opts": [
+      "1-persistent",
+      "p-persistent",
+      "non-persistent",
+      "no-persistent"
+    ],
+    "ans": 3,
+    "hint": "SOI BẪY CHÍNH TẢ: Có 3 giải thuật chuẩn là 1-persistent, p-persistent và non-persistent -> loại 'no-persistent' (thiếu chữ 'n').",
+    "id": 122,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 105",
+    "q": "Giao thức IP hoạt động ở lớp nào trong mô hình TCP/IP?",
+    "opts": [
+      "Ứng dụng",
+      "Internet",
+      "Mạng",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 1,
+    "hint": "Trong mô hình TCP/IP, tầng tương ứng với tầng Mạng (OSI) mang tên là Internet.",
+    "id": 123,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 106",
+    "q": "Địa chỉ IP được quy định tại lớp nào trong mô hình OSI ?",
+    "opts": [
+      "Lớp ứng dụng",
+      "Lớp vận chuyển",
+      "Lớp mạng",
+      "Lớp liên kết dữ liệu"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 124,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 107",
+    "q": "Nhiệm vụ định tuyến cho gói tin thuộc lớp?",
+    "opts": [
+      "Ứng dụng",
+      "Vận chuyển",
+      "Mạng",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 125,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 108",
+    "q": "Giao thức IP hoạt động tại lớp nào trong mô hình TCP/IP ?",
+    "opts": [
+      "Ứng dụng",
+      "Vận chuyển",
+      "Internet",
+      "Truy cập mạng"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 126,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 109",
+    "q": "Cho địa chỉ IP 192.20.10.20/24. Nếu sử dụng dải địa chỉ IP chứa địa chỉ trên để cấu hình cho 5 mạng LAN mỗi LAN có 30 máy thì Sebnet Mask sẽ là ?",
+    "opts": [
+      "255.255.255.128",
+      "255.255.128.0",
+      "255.255.255.224",
+      "255.255.255.248"
+    ],
+    "ans": 2,
+    "hint": "5 LAN cần 2^3 = 8 >= 5 -> mượn 3 bit '1' ở ô cuối: 128+64+32 = 224 (/27, còn 5 bit '0' = 30 máy/LAN).",
+    "id": 127,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 110",
+    "q": "Cho địa chỉ IP 112.20.10.20/20, một SubnetID của địa chỉ trên có thể là?",
+    "opts": [
+      "112.2.10.0",
+      "112.0.0.0",
+      "112.20.0.0",
+      "112.16.0.0"
+    ],
+    "ans": 2,
+    "hint": "/20 = 16 + 4 -> ô thứ 3, bước nhảy 16 (đếm 4 số: 128,64,32,16). Ô 3 là 10 < 16 nên kéo về 0 -> 112.20.0.0.",
+    "id": 128,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 111",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t/18 chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 2,
+    "hint": "/18 = 16 + 2 -> 2 bit '1' ở ô thứ 3: 128 + 64 = 192 -> 255.255.192.0.",
+    "id": 129,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 112",
+    "q": "Cho địa chỉ IP 190.120.113.10/24. Sử dụng dải IP chứa địa chỉ trên để chia cho LAN 1: 18 host, LAN 2: 30 host, LAN 3: 100 host theo phương thức tiết kiệm địa chỉ IP (VLSM) thì Subnet ID cho LAN 3 là ?",
+    "opts": [
+      "190.120.113.10/24.",
+      "190.120.113.0/25",
+      "190.120.113.128/27",
+      "190.120.113.160/27"
+    ],
+    "ans": 1,
+    "hint": "VLSM chia cho mạng lớn nhất trước: LAN 3 (100 host) cần 2^7 - 2 = 126 -> giữ 7 bit host -> /25 -> 190.120.113.0/25.",
+    "id": 130,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 113",
+    "q": "Địa chỉ IPv4 lớp B có byte đầu tiên (byte X) có thể là?",
+    "opts": [
+      "01110001",
+      "10110011",
+      "11010101",
+      "11101010"
+    ],
+    "ans": 1,
+    "hint": "Lớp B bắt đầu bằng 2 bit '10' (128–191). Lớp A: '0', Lớp C: '110', Lớp D: '1110'.",
+    "id": 131,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 114",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /17, chuyển sang giá trị thập phân sẽ là?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 1,
+    "hint": "/17 = 16 + 1 -> 1 bit '1' ở ô thứ 3 = 128 -> 255.255.128.0.",
+    "id": 132,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 115",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /12, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.252.0",
+      "255.0.128.0",
+      "255.255.0.0",
+      "255.240.0.0"
+    ],
+    "ans": 3,
+    "hint": "/12 = 8 + 4 -> 4 bit '1' ở ô thứ 2: 128+64+32+16 = 240 -> 255.240.0.0.",
+    "id": 133,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 116",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /13, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.252.0",
+      "255.248.0.0",
+      "255.255.0.0",
+      "255.224.0.0"
+    ],
+    "ans": 1,
+    "hint": "/13 = 8 + 5 -> 5 bit '1' ở ô thứ 2: 128+64+32+16+8 = 248 -> 255.248.0.0.",
+    "id": 134,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 117",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /10, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.128.0.0",
+      "255.0.128.0",
+      "255.255.0.0",
+      "255.192.0.0"
+    ],
+    "ans": 3,
+    "hint": "/10 = 8 + 2 -> 2 bit '1' ở ô thứ 2: 128+64 = 192 -> 255.192.0.0.",
+    "id": 135,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 118",
+    "q": "Trong dãy số dưới đây, đâu là Subnetmask ?",
+    "opts": [
+      "192.168.0.1",
+      "255.192.0.0",
+      "224.255.0.0",
+      "255.197.0.0"
+    ],
+    "ans": 1,
+    "hint": "Subnet Mask hợp lệ chỉ gồm các số 0, 128, 192, 224, 240, 248, 252, 254, 255 và 255 phải đứng liền bên trái.",
+    "id": 136,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 119",
+    "q": "Trong dãy số dưới đây, đâu là Subnet mask ?",
+    "opts": [
+      "255.246.0.0",
+      "240.0.0.0",
+      "255.255.224.0",
+      "255.198.0.0"
+    ],
+    "ans": 2,
+    "hint": "Loại 246 và 198 (không hợp lệ), loại 240.0.0.0 (thiếu 255 ở đầu) -> còn 255.255.224.0.",
+    "id": 137,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 120",
+    "q": "Cho địa chỉ IP 180.190.10.1, subnetmask mặc định của địa chỉ trên là ?",
+    "opts": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.128"
+    ],
+    "ans": 1,
+    "hint": "Byte đầu là 180 (nằm trong 128–191) -> Lớp B -> Mask mặc định 255.255.0.0.",
+    "id": 138,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 121",
+    "q": "Lớp C có tất cả bao nhiêu địa chỉ IP trên một mạng ?",
+    "opts": [
+      "510",
+      "512",
+      "256",
+      "254"
+    ],
+    "ans": 2,
+    "hint": "Hỏi TỔNG số địa chỉ IP trên 1 mạng lớp C = 2^8 = 256 (chưa trừ 2).",
+    "id": 139,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 122",
+    "q": "Địa chỉ mạng 152.7.8.1 thuộc lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 140,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 123",
+    "q": "Byte đầu tiên của một địa chỉ IP có dạng: 01000111, vậy nó thuộc lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 141,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 124",
+    "q": "Routers làm việc ở lớp nào trong mô hình OSI?",
+    "opts": [
+      "Lớp 1",
+      "Lớp 2",
+      "Lớp 3",
+      "Lớp 4"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 142,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 125",
+    "q": "Một mạng lớp C cần chia thành 5 mạng con hỏi mỗi mạng con có thể cấu hình địa chỉ cho bao nhiêu host?",
+    "opts": [
+      "28",
+      "29",
+      "30",
+      "31"
+    ],
+    "ans": 2,
+    "hint": "5 mạng con cần mượn 3 bit (2^3 = 8), còn 5 bit host -> 2^5 - 2 = 30 host (nhớ trừ 2!).",
+    "id": 143,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 126",
+    "q": "Số lượng host có thể dùng để cấu hình cho mạng IPv4 lớp C là?",
+    "opts": [
+      "256",
+      "255",
+      "254",
+      "252"
+    ],
+    "ans": 2,
+    "hint": "Hỏi số lượng HOST dùng cấu hình lớp C -> 2^8 - 2 = 254.",
+    "id": 144,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 127",
+    "q": "Địa chỉ IPv4 được mã hóa bởi bao nhiêu bit?",
+    "opts": [
+      "32 bit",
+      "16 bit",
+      "128 bit",
+      "64 bit"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 145,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 128",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng 2 bit [1][0], tiếp theo là netid (bit 1–16) và hostid (bit 17–32) mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 146,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 129",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng 3 bit [1][1][0], tiếp theo là netid (bit 1–24) và hostid (bit 25–32) mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 147,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 130",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng 4 bit [1][1][1][0] và phần còn lại ghi 'Multicast address' mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 148,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 131",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T để xác định một địa chỉ thuộc lớp A, ta căn cứ vào đâu?",
+    "opts": [
+      "0<X<128",
+      "0<Y<128",
+      "0<Z<128",
+      "0<T<128"
+    ],
+    "ans": 0,
+    "hint": "Luôn căn cứ vào byte ĐẦU TIÊN (X): Lớp A là 0 < X < 128 (thực tế 1–126).",
+    "id": 149,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 132",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T để xác định một địa chỉ thuộc lớp B, ta căn cứ vào đâu?",
+    "opts": [
+      "0<X<128",
+      "127<X<192",
+      "191<X<224",
+      "223<X<255"
+    ],
+    "ans": 1,
+    "hint": "Lớp B căn cứ vào byte đầu X: 127 < X < 192 (tức 128–191).",
+    "id": 150,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 133",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T để xác định một địa chỉ thuộc lớp C, ta căn cứ vào đâu?",
+    "opts": [
+      "0<X<128",
+      "127<X<192",
+      "191<X<224",
+      "223<X<255"
+    ],
+    "ans": 2,
+    "hint": "Lớp C căn cứ vào byte đầu X: 191 < X < 224 (tức 192–223).",
+    "id": 151,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 134",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T, thành phần nào thuộc HostID của lớp B?",
+    "opts": [
+      "Byte X,Y",
+      "Byte Y, Z",
+      "Byte Z, T",
+      "Byte X, T"
+    ],
+    "ans": 2,
+    "hint": "Lớp B có cấu trúc N.N.H.H -> 2 byte đầu (X, Y) là NetID, 2 byte sau (Z, T) là HostID.",
+    "id": 152,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 135",
+    "q": "Địa chỉ nào sau đây có thể được chọn trong mạng? IP: 27.35.16.32 subnet Mask: 255.0.0.0",
+    "opts": [
+      "12.20.110.0",
+      "28.35.16.32",
+      "27.35.16.33",
+      "29.35.16.47"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 153,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 136",
+    "q": "Cho địa chỉ IP 192.168.1.3 subnet Mask 255.255.255.0 hỏi địa chỉ thuộc mạng nào?",
+    "opts": [
+      "192.168.1.0/24",
+      "192.168.4.6/24",
+      "192.108.1.3/24",
+      "192.148.1.0/24"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 154,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 137",
+    "q": "Cho địa chỉ IP 12.20.101.20/16, IP Broadcast của địa chỉ trên là?",
+    "opts": [
+      "12.20.100.255",
+      "12.0.0.255",
+      "12.20.102.255",
+      "12.20.255.255"
+    ],
+    "ans": 3,
+    "hint": "Mask /16 giữ nguyên 2 ô đầu (12.20), đặt toàn bộ phần Host (2 ô cuối) thành 255 -> 12.20.255.255.",
+    "id": 155,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 138",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t/29, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.248"
+    ],
+    "ans": 3,
+    "hint": "/29 = 24 + 5 -> 5 bit '1' ở ô cuối: 128+64+32+16+8 = 248 -> 255.255.255.248.",
+    "id": 156,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 139",
+    "q": "Cho địa chỉ IP 192.168.155.0/24, chia mạng này thành các mạng con cho các phòng: Phòng A: 80 máy, phòng B: 60 máy, 2 phòng C, D: mỗi phòng 25 máy, dải địa chỉ Phòng A có thể là?",
+    "opts": [
+      "192.168.155.0/25",
+      "192.168.155.128/26",
+      "192.168.155.224/27",
+      "192.168.155.192/27"
+    ],
+    "ans": 0,
+    "hint": "Phòng A lớn nhất (80 máy) cần 2^7 - 2 = 126 -> /25 -> 192.168.155.0/25.",
+    "id": 157,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 139",
+    "q": "Lệnh Ping sử dụng giao thức nào để truyền tin nhắn?",
+    "opts": [
+      "TCP",
+      "IP",
+      "UDP",
+      "ICMP"
+    ],
+    "ans": 3,
+    "hint": "Lệnh Ping gửi gói Echo Request/Reply của giao thức ICMP.",
+    "id": 158,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 140",
+    "q": "Cho địa chỉ IP 80.10.10.1, subnet Mask mặc định của địa chỉ trên là ?",
+    "opts": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.128"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 159,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 141",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /19, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 3,
+    "hint": "/19 = 16 + 3 -> 3 bit '1' ở ô thứ 3: 128+64+32 = 224 -> 255.255.224.0.",
+    "id": 160,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 142",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /21. Chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.252.0",
+      "255.255.248.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 1,
+    "hint": "/21 = 16 + 5 -> 5 bit '1' ở ô thứ 3: 128+64+32+16+8 = 248 -> 255.255.248.0.",
+    "id": 161,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 143",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /14, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.128.0.0",
+      "255.0.128.0",
+      "255.252.0.0",
+      "255.224.0.0"
+    ],
+    "ans": 2,
+    "hint": "/14 = 8 + 6 -> 6 bit '1' ở ô thứ 2: 256 - 4 = 252 -> 255.252.0.0.",
+    "id": 162,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 144",
+    "q": "Trong dãy số dưới đây, dãy số nào là Subnetmask ?",
+    "opts": [
+      "192.168.0.1",
+      "192.255.0.0",
+      "255.255.128.0",
+      "255.198.0.0"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 163,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 145",
+    "q": "Trong dãy số dưới đây, dãy số nào là Subnet mask ?",
+    "opts": [
+      "255.255.0.0",
+      "249.0.0.1",
+      "255.235.248.0",
+      "255.198.0.0"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 164,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 146",
+    "q": "Cho địa chỉ IP 80.10.10.1, subnet mask mặc định của địa chỉ trên là ?",
+    "opts": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.128"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 165,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 147",
+    "q": "Lớp B có thể gán địa chỉ cho bao nhiêu mạng khác nhau?",
+    "opts": [
+      "65536",
+      "65534",
+      "16384",
+      "16386"
+    ],
+    "ans": 2,
+    "hint": "Lớp B có 14 bit định danh mạng (bỏ 2 bit đầu '10') -> 2^14 = 16384 mạng.",
+    "id": 166,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 148",
+    "q": "Số lượng bít nhiều nhất có thể mượn để chia Subnet của địa chỉ IP lớp C là?",
+    "opts": [
+      "2",
+      "4",
+      "5",
+      "6"
+    ],
+    "ans": 3,
+    "hint": "Lớp C có 8 bit host, phải chừa ít nhất 2 bit cho host -> mượn tối đa 8 - 2 = 6 bit.",
+    "id": 167,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 149",
+    "q": "Địa chỉ mạng IP nào dưới đây thuộc lớp C:",
+    "opts": [
+      "135.128.21.10",
+      "195.148.21.10",
+      "225.198.20.10",
+      "224.14.8.9"
+    ],
+    "ans": 1,
+    "hint": "Lớp C có byte đầu từ 192 đến 223 -> chọn 195.148.21.10 (224, 225 là lớp D).",
+    "id": 168,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 150",
+    "q": "Một mạng con lớp A mượn 5 bit để chia mạng con thì Subnet Mask sẽ là?",
+    "opts": [
+      "255.248.0.0",
+      "255.255.255.1",
+      "255.255.255.248",
+      "255.255.255.128"
+    ],
+    "ans": 0,
+    "hint": "Lớp A (/8) mượn 5 bit ở ô thứ 2 -> 128+64+32+16+8 = 248 -> 255.248.0.0.",
+    "id": 169,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 151",
+    "q": "Trong cấu trúc gói tin IP, trường Total Length có ý nghĩa gì?",
+    "opts": [
+      "Chỉ độ dài toàn bộ gói tin, kể cả phần header (Internet header Length)",
+      "Chỉ độ dài phần đầu (Internet header Length)",
+      "Chỉ độ dài phần dữ liệu (data)",
+      "Chỉ giao thức hoạt động"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 170,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 152",
+    "q": "Trong cấu trúc gói tin IP, trường Padding có độ dài bao nhiêu bit?",
+    "opts": [
+      "32 bit",
+      "16 bit",
+      "8 bit",
+      "Độ dài thay đổi"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 171,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 153",
+    "q": "Trong cấu trúc gói tin IP, trường Header Checksum có ý nghĩa gì?",
+    "opts": [
+      "Mã kiểm soát lỗi của gói tin",
+      "Mã kiểm tra xem trạm gửi đã gửi thành công hay chưa",
+      "Mã kiểm tra xem trạm đích đã nhận được chưa",
+      "Mã kiểm tra CRC cho gói tin"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 172,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 155",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng bit [0], gồm 2^7 địa chỉ mạng và 2^24 địa chỉ máy mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 173,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 156",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng 2 bit [1][0], gồm 2^14 địa chỉ mạng và 2^16 địa chỉ máy mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 174,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 157",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T, để xác định một địa chỉ thuộc lớp B, ta căn cứ vào đâu?",
+    "opts": [
+      "127<X<192",
+      "127<Y<192",
+      "127<Z<192",
+      "127<T<192"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 175,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 158",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T, để xác định một địa chỉ thuộc lớp C, ta căn cứ vào đâu?",
+    "opts": [
+      "191<X<224",
+      "191<Y<224",
+      "191<Z<224",
+      "191<T<224"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 176,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 159",
+    "q": "Để chia mạng con, ta sử dụng bít thuộc phần nào dưới đây?",
+    "opts": [
+      "Network ID",
+      "Host ID trái nhất",
+      "Class ID",
+      "Host ID phải nhất"
+    ],
+    "ans": 1,
+    "hint": "Chia mạng con luôn mượn các bit bên TRÁI NHẤT của phần Host ID.",
+    "id": 177,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 160",
+    "q": "Giao thức được sử dụng để chuyển từ địa chỉ lô-gíc (IP) sang địa chỉ vật lý (MAC là ?",
+    "opts": [
+      "RARP",
+      "ARP",
+      "DNS",
+      "DHCP"
+    ],
+    "ans": 1,
+    "hint": "ARP: chuyển IP (logic) -> MAC (vật lý).",
+    "id": 178,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 161",
+    "q": "Giao thức được sử dụng để chuyển từ địa chỉ vật lý sang địa chỉ lô-gíc là ?",
+    "opts": [
+      "RARP",
+      "ARP",
+      "DNS",
+      "DHCP"
+    ],
+    "ans": 0,
+    "hint": "RARP (Reverse ARP = ngược lại): chuyển MAC (vật lý) -> IP (logic).",
+    "id": 179,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 162",
+    "q": "Trường Time to Live trong gói tin IP được dùng để?",
+    "opts": [
+      "Quy định số chặng gói tin có thể đi qua các router",
+      "Đếm thời gian trễ gói tin",
+      "Chỉ định thời gian gói tin đi trong mạng",
+      "Đánh số thứ tự cho gói tin"
+    ],
+    "ans": 0,
+    "hint": "TTL (Time to Live) giới hạn số chặng (hop) qua Router để tránh lặp vô hạn.",
+    "id": 180,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 163",
+    "q": "Địa chỉ quảng bá là địa chỉ có giá trị?",
+    "opts": [
+      "Nhỏ nhất của mạng đó",
+      "Lớn nhất của mạng đó",
+      "Địa chỉ ở giữa của mạng đó",
+      "Địa chỉ nhỏ nhất của mạng kế cận"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 181,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 164",
+    "q": "Cho biết địa chỉ IP nào sau đây của lớp A không được dùng để cấu hình cho thiết bị?",
+    "opts": [
+      "127.0.0.1",
+      "12.1.1.1",
+      "127.127.127.127",
+      "Tất cả các lựa chọn trên"
+    ],
+    "ans": 3,
+    "hint": "Dải 127.x.x.x là Loopback không gán cho thiết bị mạng; theo đáp án ngân hàng câu hỏi này chọn D.",
+    "id": 182,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 165",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng bit [0], gồm 2^7 địa chỉ mạng và 2^24 địa chỉ máy mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 183,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 166",
+    "q": "Hình vẽ sơ đồ 32 bit IPv4 bắt đầu bằng 3 bit [1][1][0], gồm 2^21 địa chỉ mạng và 2^8 địa chỉ máy mô tả cho lớp nào?",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 184,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 167",
+    "q": "Địa chỉ IPv4 thường được sử dụng trong thực tế gồm có mấy lớp địa chỉ?",
+    "opts": [
+      "2 lớp",
+      "3 lớp",
+      "4 lớp",
+      "5 lớp"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 185,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 168",
+    "q": "Lớp B có thể sử dụng để cấu hình được nhiều nhất bao nhiêu host trên một mạng?",
+    "opts": [
+      "65534",
+      "65535",
+      "1024",
+      "65536"
+    ],
+    "ans": 0,
+    "hint": "Lớp B có 16 bit host -> tối đa 2^16 - 2 = 65534 host (đừng quên trừ 2!).",
+    "id": 186,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 169",
+    "q": "Trong phần HEADER của IP packet có chứa:",
+    "opts": [
+      "Source Port",
+      "ACK flags",
+      "Destination Port",
+      "Time to Live"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 187,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 170",
+    "q": "Cho địa chỉ mạng 192.168.1.0/24 để chia địa chỉ mạng này thành các mạng con, mỗi mạng con có 29 host thì số bít cần mượn là?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": 2,
+    "hint": "29 host cần 2^5 - 2 = 30 -> giữ 5 bit host -> mượn 8 - 5 = 3 bit.",
+    "id": 188,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 171",
+    "q": "Các thành phần chính của một địa chỉ IPv4 gồm:",
+    "opts": [
+      "Network ID, Host ID",
+      "Network ID, Subnet Mask",
+      "Host ID, Subnet Mask",
+      "Class ID, Subnet Mask"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 189,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 172",
+    "q": "Địa chỉ IP của lớp C có thể được dùng để gán cho máy tính trong mạng LAN là ?",
+    "opts": [
+      "192.168.10.1",
+      "172.168.19.28",
+      "189.169.90.261",
+      "172.32.118.19"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 190,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 173",
+    "q": "Địa chỉ IP của lớp B có thể được dùng để gán cho máy tính trong mạng LAN là?",
+    "opts": [
+      "0.19.170.150",
+      "117.17.17.17",
+      "0.255.25.26",
+      "0.131.10.255"
+    ],
+    "ans": 3,
+    "hint": "Lưu ý: đề gốc in thừa số '0.' phía trước, nhìn số 131 (128–191) thuộc Lớp B -> chọn 0.131.10.255.",
+    "id": 191,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 174",
+    "q": "Địa chỉ IP nào không được dùng để gán cho máy tính trong mạng LAN ?",
+    "opts": [
+      "172.16.25.26",
+      "172.31.0.11",
+      "192.168.1.1",
+      "0.192.192.192"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 192,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 175",
+    "q": "Địa chỉ IP lớp A nào có thể được dùng để gán cho máy tính trong mạng LAN ?",
+    "opts": [
+      "112.119.70.51",
+      "172.190.90.28",
+      "172.16.25.26",
+      "172.231.0.11"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 193,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 176",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t/12 chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.240.0.0",
+      "255.128.0.1",
+      "255.192.0.0",
+      "255.224.0.0"
+    ],
+    "ans": 0,
+    "hint": "/12 = 8 + 4 -> 4 bit '1' ở ô thứ 2: 128+64+32+16 = 240 -> 255.240.0.0.",
+    "id": 194,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 177",
+    "q": "Cho địa chỉ IP 180.110.20.10/22, địa chỉ này cùng mạng với địa chỉ IP nào dưới đây ?",
+    "opts": [
+      "180.100.20.10",
+      "180.110.21.155",
+      "180.130.22.10",
+      "180.140.23.255"
+    ],
+    "ans": 1,
+    "hint": "/22 = 16 + 6 -> ô 3 bước nhảy 4. Dải mạng của 180.110.20.10/22 là 180.110.20.0 – 180.110.23.255 -> 180.110.21.155 cùng mạng.",
+    "id": 195,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 178",
+    "q": "Cho địa chỉ IP 180.110.20.10/22, địa chỉ trên có thể kết nối trực tiếp với địa chỉ IP nào dưới đây ?",
+    "opts": [
+      "180.100.20.10",
+      "180.110.22.252",
+      "180.120.22.10",
+      "180.140.23.255"
+    ],
+    "ans": 1,
+    "hint": "Dải mạng 180.110.20.0 – 180.110.23.255 -> 180.110.22.252 cùng mạng nên kết nối trực tiếp được.",
+    "id": 196,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 180",
+    "q": "Bộ định tuyến (Router) sử dụng thông số nào để quyết định chuyển tiếp gói tin ra cổng nào ?",
+    "opts": [
+      "Địa chỉ IP nguồn",
+      "Địa chỉ IP đích",
+      "Địa chỉ MAC nguồn",
+      "Địa chỉ MAC đích"
+    ],
+    "ans": 1,
+    "hint": "Router định tuyến dựa vào địa chỉ IP đích (Switch mới dùng MAC đích).",
+    "id": 197,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 181",
+    "q": "Khi hai địa chỉ IP không cùng một mạng muốn truyền thông với nhau thì cần phải sử dụng thiết bị nào dưới đây ?",
+    "opts": [
+      "Switch",
+      "Router",
+      "Bridge",
+      "Hub"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 198,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 182",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t/20, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.240.0"
+    ],
+    "ans": 3,
+    "hint": "/20 = 16 + 4 -> 4 bit '1' ở ô thứ 3 = 240 -> 255.255.240.0.",
+    "id": 199,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 183",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /19, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.252.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 200,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 184",
+    "q": "Subnetmask của một địa chỉ IP là x.y.z.t /26, chuyển sang giá trị thập phân sẽ là ?",
+    "opts": [
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.252",
+      "255.255.255.224"
+    ],
+    "ans": 1,
+    "hint": "/26 = 24 + 2 -> 2 bit '1' ở ô cuối: 128+64 = 192 -> 255.255.255.192.",
+    "id": 201,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 185",
+    "q": "Trong dãy số dưới đây, đâu là địa chỉ Subnet mask ?",
+    "opts": [
+      "255.255.0.0",
+      "192.1.1.1",
+      "255.254.252.0",
+      "255.198.0.0"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 202,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 186",
+    "q": "Trong dãy số dưới đây, đâu là Subnetmask ?",
+    "opts": [
+      "253.192.0.0",
+      "255.255.240.0",
+      "255.255.223.0",
+      "255.148.0.0"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 203,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 187",
+    "q": "Cho địa chỉ IP 210.19.10.1, subnetmask mặc định của địa chỉ trên là ?",
+    "opts": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.128"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 204,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 188",
+    "q": "Để phân giải địa chỉ IP thành địa chỉ MAC, sử dụng giao thức:",
+    "opts": [
+      "TCP/IP",
+      "DHCP",
+      "ARP",
+      "RARP"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 205,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 189",
+    "q": "Byte đầu tiên của một địa chỉ IP có dạng: 00000010. Vậy nó thuộc lớp nào:",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 206,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 190",
+    "q": "Địa chỉ Subnet của một IP nằm từ bít thứ 17 tới bít thứ 23, hỏi địa chỉ IP của đó thuộc lớp nào:",
+    "opts": [
+      "Lớp A",
+      "Lớp B",
+      "Lớp C",
+      "Lớp D"
+    ],
+    "ans": 1,
+    "hint": "Subnet bắt đầu từ bit thứ 17 (tức ngay sau 16 bit NetID mặc định) -> địa chỉ IP gốc thuộc Lớp B (/16).",
+    "id": 207,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 191",
+    "q": "Giao thức được sử dụng phổ biến trên Internet là:",
+    "opts": [
+      "OSI",
+      "IP",
+      "Ethernet",
+      "IEEE"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 208,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 192",
+    "q": "Một mạng lớp C cần chia thành 9 mạng con thì sử dụng Subnet Mask nào sau đây?",
+    "opts": [
+      "255.255.255.224",
+      "255.0.0.255",
+      "255.224.255.0",
+      "255.255.255.240"
+    ],
+    "ans": 3,
+    "hint": "9 mạng con cần 2^4 = 16 >= 9 -> mượn 4 bit '1' ở ô cuối: 128+64+32+16 = 240 -> 255.255.255.240.",
+    "id": 209,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 193",
+    "q": "Cho địa chỉ IP 192.168.25.91/26, Subnet Mask sẽ là?",
+    "opts": [
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.224.255.240"
+    ],
+    "ans": 1,
+    "hint": "/26 = 24 + 2 -> 2 bit '1' ở ô cuối = 192 -> 255.255.255.192.",
+    "id": 210,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 194",
+    "q": "Địa chỉ IPv4 có dạng: X.Y.Z.T, để xác định một địa chỉ thuộc lớp C, ta căn cứ vào đâu?",
+    "opts": [
+      "0<X<128",
+      "127<X<192",
+      "191<X<224",
+      "223<X<255"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 211,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 195",
+    "q": "Để xác định số bít khi chia mạng con theo VLSM, ta sử dụng công thức nào dưới đây?",
+    "opts": [
+      "2^n - 2 >= số trạm trong mỗi mạng con đó",
+      "2^n + 2 >= số trạm trong mỗi mạng con đó",
+      "2^n - 2 <= số trạm trong mỗi mạng con đó",
+      "2^n + 2 <= số trạm trong mỗi mạng con đó"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 212,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 196",
+    "q": "Cho biết địa chỉ IPv4 12.22.22.22 thuộc lớp nào?",
+    "opts": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 213,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 198",
+    "q": "Cho địa chỉ IP 192.20.10.0/24, hãy chia địa chỉ mạng trên để cấu hình cho 5 mạng LAN mỗi LAN có 30 máy thì mặt nạ mạng con sẽ là ?",
+    "opts": [
+      "255.255.255.128",
+      "255.255.128.0",
+      "255.255.255.224",
+      "255.255.255.248"
+    ],
+    "ans": 2,
+    "hint": "5 LAN cần 2^3 = 8 -> mượn 3 bit '1' (còn 5 bit '0' = 30 máy) -> 255.255.255.224.",
+    "id": 214,
+    "hot": true
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 199",
+    "q": "Mặt nạ mạng con của một địa chỉ IP là x.y.z.t /17, khi chuyển sang giá trị thập phân sẽ là?",
+    "opts": [
+      "255.255.255.0",
+      "255.255.128.0",
+      "255.255.192.0",
+      "255.255.224.0"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 215,
+    "hot": false
+  },
+  {
+    "ch": 3,
+    "code": "C3-Câu 200",
+    "q": "Giao thức định tuyến được cài đặt ở thiết bị nào trong các hệ thống mạng?",
+    "opts": [
+      "Switch",
+      "Host",
+      "Modem",
+      "Router"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 216,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 196",
+    "q": "Giao thức TCP hoạt động ở lớp nào trong mô hình TCP/IP?",
+    "opts": [
+      "Ứng dụng",
+      "Vận chuyển",
+      "Mạng",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 217,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 197",
+    "q": "Giao thức UDP hoạt động ở lớp nào trong mô hình TCP/IP?",
+    "opts": [
+      "Ứng dụng",
+      "Vận chuyển",
+      "Mạng",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 218,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 198",
+    "q": "Địa chỉ cổng (Port Address) được quy định tại lớp nào trong mô hình TCP/IP ?",
+    "opts": [
+      "Ứng dụng",
+      "Vận chuyển",
+      "Internet",
+      "Liên kết dữ liệu"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 219,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 199",
+    "q": "Các giao thức TCP và UDP hoạt động ở tầng nào",
+    "opts": [
+      "Transport",
+      "Network",
+      "Application",
+      "Data link"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 220,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 200",
+    "q": "Giao thức nào dưới đây cần tiến trình bắt tay 3 trước trước khi truyền dữ liệu?",
+    "opts": [
+      "UDP",
+      "IP",
+      "TCP",
+      "ARP"
+    ],
+    "ans": 2,
+    "hint": "TCP thực hiện bắt tay 3 bước (SYN -> SYN+ACK -> ACK) trước khi truyền.",
+    "id": 221,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 201",
+    "q": "Giao thức TCP là giao thức truyền thông ?",
+    "opts": [
+      "Tin cậy, dựa vào quá trình biên nhận ở nút đích",
+      "Không kết nối",
+      "Kiểm tra sai theo mã CRC-32",
+      "Tin cậy ở lớp mạng"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 222,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 202",
+    "q": "Địa chỉ cổng (Port Address) bao gồm bao nhiêu bít ?",
+    "opts": [
+      "8",
+      "16",
+      "32",
+      "48"
+    ],
+    "ans": 1,
+    "hint": "Số cổng (Port) dài 16 bit -> có 2^16 = 65536 cổng (đánh số từ 0 đến 65535).",
+    "id": 223,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 203",
+    "q": "Lệnh nào dưới đây được dùng để xem địa chỉ IP trên máy?",
+    "opts": [
+      "nslookup",
+      "Route",
+      "ipconfig",
+      "Tracert"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 224,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 204",
+    "q": "Đơn vị dữ liệu ở lớp giao vận gọi là:",
+    "opts": [
+      "Frame",
+      "Packet",
+      "Segment",
+      "Data"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 225,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 205",
+    "q": "Mô hình TCP/IP gồm những tầng nào?",
+    "opts": [
+      "Application, Transport, Internet, Network Access",
+      "Application, Presentation, Session, Transport",
+      "Application, Transport, Data link",
+      "Application, Presentation, Session, Transport, Network, Data Link, Physical"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 226,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 206",
+    "q": "Đâu là điểm khác nhau giữa mô hình OSI và mô hình TCP/IP ?",
+    "opts": [
+      "Cả hai đều theo phương pháp kiến trúc phân tầng",
+      "Sử dụng kĩ thuật chuyển mạch gói",
+      "Đều có các tầng Transport và Network",
+      "Được triển khai đầy đủ các giao thức hoạt động trong mạng Internet"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 227,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 207",
+    "q": "Phát biểu nào sau đây là đúng với giao thức HTTP:",
+    "opts": [
+      "Truyền dữ liệu siêu văn bản",
+      "Truyền dữ liệu thư điện tử",
+      "Sử dụng hệ mã hóa khóa đối xứng",
+      "Truyền tin nhắn kết hợp với video"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 228,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 208",
+    "q": "Giao thức nào dưới đây sử dụng phương thức truyền thông tin cậy ?",
+    "opts": [
+      "HTTP",
+      "UDP",
+      "DHCP",
+      "SNMP"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 229,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 209",
+    "q": "Số lượng cổng một máy tính có thể đánh bằng?",
+    "opts": [
+      "128",
+      "256",
+      "512",
+      "65536"
+    ],
+    "ans": 3,
+    "hint": "16 bit -> 2^16 = 65536 cổng.",
+    "id": 230,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 210",
+    "q": "Thiết bị mạng nào sau đây là không thể thiếu để truyền trong mạng Internet?",
+    "opts": [
+      "Hub",
+      "Switch",
+      "Modem",
+      "Bridge"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 231,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 211",
+    "q": "Giao thức nào sau đây hoạt động cần kết nối?",
+    "opts": [
+      "TCP",
+      "UDP",
+      "IP",
+      "CSMA/CD"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 232,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 212",
+    "q": "Cấu trúc gói tin theo giao thức nào dưới đây có chứa trường Flags?",
+    "opts": [
+      "TCP",
+      "IP",
+      "ICMP",
+      "ARP"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 233,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 213",
+    "q": "Độ dài tối đa cho phép khi sử dụng dây cáp mạng UTP là bao nhiêu mét?",
+    "opts": [
+      "85",
+      "100",
+      "185",
+      "200"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 234,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 214",
+    "q": "Địa chỉ cổng trong phân đoạn TCP được dùng để chỉ:",
+    "opts": [
+      "Thiết bị đang hoạt động trong mạng",
+      "Ứng dụng hay dịch vụ đang hoạt động trên máy",
+      "Phương thức truyền thông trong mạng",
+      "Chỉ định số dịch vụ đang hoạt động trên máy"
+    ],
+    "ans": 1,
+    "hint": "Địa chỉ cổng (Port) chỉ định ỨNG DỤNG hay DỊCH VỤ đang chạy trên máy, không phải số lượng dịch vụ hay thiết bị.",
+    "id": 235,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 215",
+    "q": "Mô hình mạng thường được sử dụng hiên nay là?",
+    "opts": [
+      "Client/Server",
+      "Peer to Peer",
+      "MESH",
+      "Question and Answser"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 236,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 216",
+    "q": "Gói tin nào sau đây có chứa trường Sequence Number?",
+    "opts": [
+      "TCP",
+      "IP",
+      "UDP",
+      "Frame"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 237,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 217",
+    "q": "Phương pháp bắt tay 3 bước trong giao thức TCP sử dụng:",
+    "opts": [
+      "Phân đoạn TCP với cờ SYN=1, Seq=X",
+      "Phân đoạn TCP với cờ Fin=1",
+      "Phân đoạn TCP với cờ NAK=1",
+      "Gói dữ liệu với frag =1"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 238,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 218",
+    "q": "Trường FCS trong phân đoạn TCP được dùng để?",
+    "opts": [
+      "Kiểm tra sửa sai tiêu đề của phân đoạn theo CRC",
+      "Tính tổng kiểm tra phân đoạn",
+      "Đánh giá tỷ lệ lỗi gói tin",
+      "Tính tổng kiểm tra tiêu đề của gói tin"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 239,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 219",
+    "q": "Giao thức SMTP lớp ứng dụng sử dụng giao thức nào lớp dưới để truyền thông điệp từ Client đến Server?",
+    "opts": [
+      "TCP",
+      "ARP",
+      "UDP",
+      "RARP"
+    ],
+    "ans": 0,
+    "hint": "SMTP (gửi email) là giao thức lớp Ứng dụng, chạy bên trên giao thức tin cậy TCP ở lớp dưới.",
+    "id": 240,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 220",
+    "q": "Chọn khẳng định không đúng về lớp giao vận?",
+    "opts": [
+      "Cung cấp dịch vụ truyền dữ liệu tin cậy cho lớp ứng dụng",
+      "Nhận luồng byte dữ liệu từ chương trình ứng dụng",
+      "Đóng gói các byte dữ liệu vào phân đoạn TCP hoặc UDP",
+      "Vận chuyển gói dữ liệu trên tuyến đường lô-gíc"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Vận chuyển gói dữ liệu trên tuyến đường logic là việc của lớp MẠNG (IP), không phải lớp Giao vận.",
+    "id": 241,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 221",
+    "q": "Chọn khẳng định không đúng về địa chỉ cổng lớp giao vận?",
+    "opts": [
+      "Chỉ định chương trình ứng dụng (tiến trình) đang chạy trên thiết bị",
+      "Nhận giá trị trong khoảng từ 0 đến 65535",
+      "Được sử dụng trong cơ chế tập trung dồn kênh và phân luồng tách kênh",
+      "Được dùng để xác định một thiết bị trong hệ thống mạng"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Port xác định ỨNG DỤNG/TIẾN TRÌNH trên máy, KHÔNG dùng để xác định thiết bị trong mạng (đó là IP/MAC).",
+    "id": 242,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 222",
+    "q": "Chọn khẳng định không đúng về phân đoạn TCP?",
+    "opts": [
+      "Truyền các gói dữ liệu giữa hai thiết bị đầu cuối",
+      "Cung cấp dịch vụ truyền thông tin cậy giữa hai thiết bị đầu cuối",
+      "Điều khiển lưu lượng truyền thông trong mạng",
+      "Điều khiển tắc nghẽn mạng"
+    ],
+    "ans": 0,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': 'Truyền các gói dữ liệu giữa hai thiết bị đầu cuối' là mô tả chung của tầng Mạng; TCP truyền tin cậy giữa hai tiến trình/ứng dụng.",
+    "id": 243,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 223",
+    "q": "Chọn khẳng định không đúng về giao thức TCP?",
+    "opts": [
+      "Truyền dữ liệu tin cậy dựa vào thông báo biên nhận ACK",
+      "Giảm số lượng phân đoạn gửi vào mạng dựa vào thời gian đợi thông báo biên nhận ACK",
+      "Truyền lại phân đoạn bị mất nếu nhận được ba phân đoạn ACK có giá trị trường Acknowledgement giống nhau",
+      "Phát hiện và sửa sai phần tiêu đề của các phân đoạn dữ liệu"
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': TCP chỉ PHÁT HIỆN lỗi và yêu cầu truyền lại bằng ACK, KHÔNG tự sửa sai tiêu đề.",
+    "id": 244,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 224",
+    "q": "Chọn khẳng định không đúng về một kết nối truyền thông theo giao thức TCP?",
+    "opts": [
+      "Số lượng phân đoạn dữ liệu gửi vào mạng sẽ tăng lên theo hàm mũ mỗi khi nó nhận được thông báo biên nhận ACK",
+      "Số lượng phân đoạn dữ liệu gửi vào mạng sẽ tăng lên theo cấp số cộng nhằm tránh tắc nghẽn mạng xảy ra",
+      "Có khả năng chia sẻ băng thông kênh truyền với các kết nối truyền thông TCP khác trong mạng",
+      "Quá trình truyền thông sẽ kết thúc khi nút mạng nhận được thông báo TCP có cờ SYN = 1."
+    ],
+    "ans": 3,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Cờ SYN = 1 dùng để BẮT ĐẦU kết nối; KẾT THÚC kết nối phải dùng cờ FIN = 1.",
+    "id": 245,
+    "hot": false
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 225",
+    "q": "Hoạt động yêu cầu kết nối truyền thông theo giao thức TCP dựa vào?",
+    "opts": [
+      "Thông báo TCP có trường SYN = 1",
+      "Thông báo TCP có trường SYN = 1 và SEQ = x",
+      "Thông báo TCP có trường SYN = 1, ACK = 1",
+      "Thông báo TCP có trường SYN = 1, ACK = 1, Seq = x"
+    ],
+    "ans": 1,
+    "hint": "Bước 1 yêu cầu mở kết nối TCP chỉ bật SYN = 1 và Seq = x (chưa có ACK = 1; bước 2 Server mới trả SYN=1, ACK=1).",
+    "id": 246,
+    "hot": true
+  },
+  {
+    "ch": 4,
+    "code": "C4-Câu 226",
+    "q": "Chọn khẳng định không đúng về trường checksum trong phân đoạn UDP?",
+    "opts": [
+      "Tính tổng toàn bộ phân đoạn UDP",
+      "Tính tổng toàn bộ phần tiêu đề phân đoạn UDP",
+      "Dùng để kiểm tra phân đoạn UDP ở thiết bị nhận",
+      "Được cả thiết bị gửi và nhận sử dụng"
+    ],
+    "ans": 1,
+    "hint": "CẨN THẬN CHỮ 'KHÔNG ĐÚNG': Checksum trong UDP tính cho TOÀN BỘ phân đoạn UDP (cả tiêu đề + dữ liệu), không phải chỉ mỗi phần tiêu đề.",
+    "id": 247,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 220",
+    "q": "Giao thức dùng để gửi thông điệp email khi người dùng sử dụng một mailclient là ?",
+    "opts": [
+      "SMTP",
+      "POP3",
+      "DNS",
+      "HTTP"
+    ],
+    "ans": 0,
+    "hint": "Gửi mail: SMTP (Send). Nhận/tải mail về máy: POP3 (Pull).",
+    "id": 248,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 221",
+    "q": "Khi người dùng truy cập vào mail box để lấy thông điệp về, giao thức được sử dụng là ?",
+    "opts": [
+      "SMTP",
+      "POP3",
+      "DNS",
+      "MAPI"
+    ],
+    "ans": 1,
+    "hint": "Truy cập Mailbox lấy thư về dùng POP3 (cổng 110).",
+    "id": 249,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 222",
+    "q": "FTP viết tắt của từ ?",
+    "opts": [
+      "Files Transfer Protocol",
+      "File Transfer Protocol",
+      "Files Transfer Protocols",
+      "File Transfer Protocols"
+    ],
+    "ans": 1,
+    "hint": "File (số ít) Transfer Protocol (số ít).",
+    "id": 250,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 223",
+    "q": "Địa chỉ cổng của giao thức HTTP là ?",
+    "opts": [
+      "23",
+      "80",
+      "21",
+      "69"
+    ],
+    "ans": 1,
+    "hint": "HTTP = cổng 80 | HTTPS = cổng 443.",
+    "id": 251,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 224",
+    "q": "Địa chỉ cổng của giao thức SMTP là ?",
+    "opts": [
+      "23",
+      "25",
+      "27",
+      "69"
+    ],
+    "ans": 1,
+    "hint": "SMTP = cổng 25 (đừng nhầm với Telnet 23 hay POP3 110).",
+    "id": 252,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 225",
+    "q": "Địa chỉ cổng của giao thức FTP là ?",
+    "opts": [
+      "23",
+      "22",
+      "21",
+      "69"
+    ],
+    "ans": 2,
+    "hint": "FTP = cổng 21 (điều khiển) và cổng 20 (dữ liệu).",
+    "id": 253,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 226",
+    "q": "SMTP là viết tắt của từ ?",
+    "opts": [
+      "Simples Mail Transmision Protocol",
+      "Simple Mail Transfer Protocol",
+      "Simple Mail Transmision Protocol",
+      "Simple Mail Transfers Protocol"
+    ],
+    "ans": 1,
+    "hint": "Simple Mail Transfer Protocol (chú ý chữ Transfer viết đúng chính tả, không có 's').",
+    "id": 254,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 227",
+    "q": "Trình duyệt Web thực hiện nhiệm vụ gì?",
+    "opts": [
+      "Xử lý các yêu cầu từ phía máy khách",
+      "Thực hiện truyền thông siêu văn bản",
+      "Hiển thị thông tin siêu văn bản từ giao thức HTTP lên màn hình",
+      "Hiển thị hình ảnh và video lên màn hình"
+    ],
+    "ans": 2,
+    "hint": "",
+    "id": 255,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 228",
+    "q": "Định dạng thông điệp gửi từ máy Client đến Server theo phương thức GET, POST là:",
+    "opts": [
+      "Định dạng ASCII đọc được",
+      "Định dạng văn bản và hình ảnh",
+      "Định dạng văn bản và hình ảnh, âm thanh và video",
+      "Thông tin siêu văn bản"
+    ],
+    "ans": 0,
+    "hint": "Thông điệp HTTP (GET, POST) gửi từ Client tới Server có định dạng văn bản ASCII đọc được.",
+    "id": 256,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 229",
+    "q": "Một bức thư điện tử bao gồm bao nhiêu phần ?",
+    "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "ans": 1,
+    "hint": "Một bức thư điện tử gồm 2 phần chính: Header (tiêu đề) và Body (nội dung).",
+    "id": 257,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 230",
+    "q": "URL viết tắt của cụm từ:",
+    "opts": [
+      "Unifor Resource Locations",
+      "Unicode Resource Location",
+      "Uniform Resource Location",
+      "Univeral Resource Locations"
+    ],
+    "ans": 2,
+    "hint": "URL = Uniform Resource Location (hoặc Locator) — chú ý chính tả 'Uniform'.",
+    "id": 258,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 231",
+    "q": "Đơn vị dữ liệu ở tầng trình diễn Presentation là?",
+    "opts": [
+      "Packet",
+      "Data",
+      "Frame",
+      "Bit"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 259,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 232",
+    "q": "Quá trình mã hóa dữ liệu xảy ra ở lớp nào trong mô hình OSI ?",
+    "opts": [
+      "Ứng dụng",
+      "Trình diễn",
+      "Phiên",
+      "Mạng"
+    ],
+    "ans": 1,
+    "hint": "Mã hóa, nén và chuyển đổi định dạng dữ liệu xảy ra ở lớp Trình diễn (Presentation - tầng 6).",
+    "id": 260,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 233",
+    "q": "Giao thức truyền tệp tin FTP sử dụng giao thức nào ở lớp dưới để truyền thông tin ?",
+    "opts": [
+      "HTTP",
+      "DNS",
+      "UDP",
+      "TCP"
+    ],
+    "ans": 3,
+    "hint": "FTP truyền tệp tin cậy nên chạy trên TCP ở lớp dưới.",
+    "id": 261,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 234",
+    "q": "Trường flags trong gói tin IP có ý nghĩa gì?",
+    "opts": [
+      "Liên quan đến vấn đề thiết lập kết nối",
+      "Chỉ định gói tin có bị phân mảnh hay không",
+      "Dùng để chỉ phương thức truyền đồng bộ hay dị bộ",
+      "Dùng để biên nhận gói tin"
+    ],
+    "ans": 1,
+    "hint": "Trong gói tin IP, trường Flags (DF, MF) chỉ định gói tin có bị phân mảnh hay không.",
+    "id": 262,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 235",
+    "q": "Địa chỉ cổng của giao thức HTTPs là ?",
+    "opts": [
+      "23",
+      "3389",
+      "443",
+      "69"
+    ],
+    "ans": 2,
+    "hint": "HTTPS (có mã hóa SSL/TLS) dùng cổng 443.",
+    "id": 263,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 236",
+    "q": "Địa chỉ cổng của giao thức SMTP là ?",
+    "opts": [
+      "25",
+      "110",
+      "3389",
+      "69"
+    ],
+    "ans": 0,
+    "hint": "SMTP dùng cổng 25 (110 là POP3, 3389 là RDP, 69 là TFTP).",
+    "id": 264,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 237",
+    "q": "HTTP là viết tắt của từ ?",
+    "opts": [
+      "Hyper Texts Transmision Protocol",
+      "Hyper Text Transmision Protocol",
+      "Hyper Text Transfer Protocol",
+      "Hyper Text Tranfer Protocol"
+    ],
+    "ans": 2,
+    "hint": "Soi kỹ chính tả: Hyper Text Transfer Protocol (không có 's' ở Texts, có chữ 's' trong Transfer).",
+    "id": 265,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 238",
+    "q": "Cho biết khái niệm nào đúng nhất về world wide web (www)?",
+    "opts": [
+      "Là một hệ thống kết nối nhiều máy tính",
+      "Gồm các máy server cung cấp thông tin theo dạng siêu văn bản",
+      "Hiển thị thông tin lên màn hình",
+      "Gồm các máy sserver truyền thông trong mạng lõi"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 266,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 239",
+    "q": "Một máy proxy server thực hiện công việc:",
+    "opts": [
+      "Giải quyết các yêu cầu từ phía máy khách",
+      "Chuyển tiếp các yêu cầu đến máy server gốc",
+      "Đảm bảo tính an ninh trong hệ thống",
+      "Tìm kiếm thông tin theo yêu cầu"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 267,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 240",
+    "q": "Giao thức gửi thư điện tử giữa các Mail server là giao thức?",
+    "opts": [
+      "UDP",
+      "TCP",
+      "ARP",
+      "ICMP"
+    ],
+    "ans": 1,
+    "hint": "4 đáp án chỉ gồm giao thức tầng thấp -> gửi mail dùng giao thức tin cậy TCP.",
+    "id": 268,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 241",
+    "q": "Muốn tìm kiếm dựa theo tên mở rộng của tệp ta sử dụng từ khóa nào ?",
+    "opts": [
+      "Ứng dụng",
+      "Intitle",
+      "Filetype",
+      "Cache"
+    ],
+    "ans": 2,
+    "hint": "Tìm theo phần mở rộng tệp (ví dụ filetype:pdf) dùng từ khóa Filetype.",
+    "id": 269,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 242",
+    "q": "Giao thức HTTP được sử dụng để:",
+    "opts": [
+      "Cung cấp dịch vụ truyền tệp tin cho người dùng",
+      "Truyền dữ liệu khung văn bản",
+      "Hoạt động dựa trên mô hình Client – Server",
+      "Hoạt động dựa trên mô hình Peer to Peer"
+    ],
+    "ans": 2,
+    "hint": "HTTP hoạt động dựa trên mô hình Client – Server (không phải Peer to Peer hay truyền khung văn bản).",
+    "id": 270,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 243",
+    "q": "Các dịch vụ bảo mật dữ liệu xảy ra ở lớp nào trong mô hình OSI ?",
+    "opts": [
+      "Ứng dụng",
+      "Trình diễn",
+      "Phiên",
+      "Mạng"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 271,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 244",
+    "q": "Giao thức nào cho phép chúng ta có thể quản lý (điều khiển) được thiết bị từ xa ?",
+    "opts": [
+      "HTTP",
+      "DNS",
+      "POP3",
+      "Telnet"
+    ],
+    "ans": 3,
+    "hint": "Điều khiển thiết bị từ xa qua dòng lệnh dùng Telnet (cổng 23).",
+    "id": 272,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 245",
+    "q": "Giao thức nào ở lớp dưới lớp ứng dụng được sử dụng để gửi thông điệm Email giữa hai server?",
+    "opts": [
+      "SNMP",
+      "HTTP",
+      "TCP",
+      "POP3"
+    ],
+    "ans": 2,
+    "hint": "Lớp dưới lớp ứng dụng (lớp Giao vận) gửi Email giữa 2 server là TCP.",
+    "id": 273,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 246",
+    "q": "Giao thức HTTP sử dụng giao thức truyền thông nào ở lớp dưới?",
+    "opts": [
+      "UDP",
+      "TCP",
+      "ARP",
+      "SMTP"
+    ],
+    "ans": 1,
+    "hint": "",
+    "id": 274,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 247",
+    "q": "Giao thức FTP là giao thức truyền file ?",
+    "opts": [
+      "Tin cậy",
+      "Không tin cậy",
+      "Bình thường",
+      "Có mã hóa dữ liệu"
+    ],
+    "ans": 0,
+    "hint": "FTP chạy trên TCP nên là giao thức truyền file tin cậy.",
+    "id": 275,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 248",
+    "q": "Giao thức FTP là giao thức truyền file ?",
+    "opts": [
+      "Văn bản",
+      "Hình ảnh",
+      "Video",
+      "Tất cả các kiểu file"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 276,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 249",
+    "q": "Giao thức nào dưới đây sử dụng phương thức truyền thông có bảo mật ?",
+    "opts": [
+      "HTTPs",
+      "ARP",
+      "DHCP",
+      "RARP"
+    ],
+    "ans": 0,
+    "hint": "",
+    "id": 277,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 250",
+    "q": "Địa chỉ cổng của giao thức DNS là ?",
+    "opts": [
+      "23",
+      "22",
+      "53",
+      "3389"
+    ],
+    "ans": 2,
+    "hint": "DNS dùng cổng 53 (22 là SSH, 23 là Telnet).",
+    "id": 278,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 251",
+    "q": "Địa chỉ cổng của giao thức POP3 là ?",
+    "opts": [
+      "25",
+      "110",
+      "3389",
+      "69"
+    ],
+    "ans": 1,
+    "hint": "POP3 dùng cổng 110 (25 là SMTP).",
+    "id": 279,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 252",
+    "q": "Giao thức nào sau đây sử dụng cả hai phương thức truyền thông tin cậy và truyền thông không tin cậy ?",
+    "opts": [
+      "HTTP",
+      "Telnet",
+      "DNS",
+      "POP3"
+    ],
+    "ans": 2,
+    "hint": "DNS dùng cả UDP (truy vấn nhanh) và TCP (truyền dữ liệu lớn/Zone Transfer) -> cả tin cậy và không tin cậy.",
+    "id": 280,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 253",
+    "q": "Yêu cầu nào là cần thiết đối với dịch vụ Email?",
+    "opts": [
+      "Cài đặt chương trình chống virus",
+      "Hợp đồng với một dịch vụ lưu trữ",
+      "Thiết kế trang Web",
+      "Đăng ký tài khoản"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 281,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 254",
+    "q": "Những phép toán Boolean thông dụng thường dùng trong tìm kiếm với google",
+    "opts": [
+      "AND",
+      "OR",
+      "NEAR",
+      "Kết hợp And, or, near với các từ khóa"
+    ],
+    "ans": 3,
+    "hint": "",
+    "id": 282,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 255",
+    "q": "Muốn tìm kiếm dựa theo tiêu đề của trang web ta sử dụng từ khóa nào ?",
+    "opts": [
+      "Ứng dụng",
+      "Intitle",
+      "Filetype",
+      "Cache"
+    ],
+    "ans": 1,
+    "hint": "Tìm theo tiêu đề trang web dùng toán tử Intitle.",
+    "id": 283,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 256",
+    "q": "Lớp ứng dụng thuộc lớp mấy trong mô hình OSI",
+    "opts": [
+      "1",
+      "4",
+      "5",
+      "7"
+    ],
+    "ans": 3,
+    "hint": "Tầng 7 là lớp cao nhất trong OSI: Application (Ứng dụng).",
+    "id": 284,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 257",
+    "q": "Giao thức DNS phía server hoạt động ở địa chỉ cổng nào?",
+    "opts": [
+      "80",
+      "25",
+      "53",
+      "143"
+    ],
+    "ans": 2,
+    "hint": "DNS server lắng nghe ở cổng 53.",
+    "id": 285,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 258",
+    "q": "Dịch vụ World Wide Web hoạt động dựa trên giao thức nào?",
+    "opts": [
+      "SMTP",
+      "HTTP",
+      "IMAP",
+      "POP3"
+    ],
+    "ans": 1,
+    "hint": "World Wide Web (WWW) hoạt động dựa trên giao thức HTTP.",
+    "id": 286,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 259",
+    "q": "Giao thức dùng để gửi thông điệp email khi người dùng sử dụng một MailClient là ?",
+    "opts": [
+      "SMTP",
+      "HTTP",
+      "IMAP",
+      "POP3"
+    ],
+    "ans": 0,
+    "hint": "Gửi email từ MailClient dùng SMTP (cổng 25).",
+    "id": 287,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 260",
+    "q": "Khi người dùng truy cập vào Mailbox để lấy thông điệp về, giao thức được sử dụng là ?",
+    "opts": [
+      "SMTP",
+      "HTTP",
+      "IMAP",
+      "POP3"
+    ],
+    "ans": 3,
+    "hint": "Lấy thông điệp từ Mailbox về dùng POP3 (cổng 110).",
+    "id": 288,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 261",
+    "q": "Giao thức HTTP phía server hoạt động dựa trên giao thức, địa chỉ cổng nào?",
+    "opts": [
+      "TCP cổng 443",
+      "TCP 110",
+      "UDP cổng 53",
+      "TCP cổng 80 (đề gốc in nhầm 880)"
+    ],
+    "ans": 3,
+    "hint": "HTTP chuẩn dùng TCP cổng 80 (bản ngân hàng gốc của trường bị in nhầm thành 880 ở đáp án D).",
+    "id": 289,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 262",
+    "q": "Giao thức FTP phía server hoạt động dựa trên giao thức, địa chỉ cổng nào?",
+    "opts": [
+      "UDP cổng 20 và 21",
+      "TCP cổng 20 và 21",
+      "TCP cổng 21 để điều khiển và cổng 20 để truyền dữ liệu",
+      "TCP cổng do máy khách đề xuất"
+    ],
+    "ans": 2,
+    "hint": "FTP dùng TCP cổng 21 để điều khiển và cổng 20 để truyền dữ liệu.",
+    "id": 290,
+    "hot": false
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 263",
+    "q": "Giao thức lớp giao vận được sử dụng để gửi thư điện tử giữa các MailServer là giao thức?",
+    "opts": [
+      "TCP",
+      "UDP",
+      "IMAP",
+      "SMTP"
+    ],
+    "ans": 0,
+    "hint": "Chú ý đề hỏi 'giao thức LỚP GIAO VẬN' để gửi mail giữa các MailServer -> chọn TCP (đừng chọn nhầm SMTP!).",
+    "id": 291,
+    "hot": true
+  },
+  {
+    "ch": 5,
+    "code": "C5-Câu 264",
+    "q": "Giao thức nào lớp ứng dụng hoạt động yêu cầu chứng thực người dùng?",
+    "opts": [
+      "SMTP",
+      "HTTP",
+      "DNS",
+      "POP3"
+    ],
+    "ans": 3,
+    "hint": "POP3 yêu cầu chứng thực tài khoản/mật khẩu (USER/PASS) khi người dùng truy cập hộp thư.",
+    "id": 292,
+    "hot": false
+  }
+];
+
+</script>
+  <script>
+    (function () {
+      // Hide JS-blocked warning immediately once script executes
+      var warnEl = document.getElementById('jsWarning');
+      if (warnEl) warnEl.style.display = 'none';
+
+      window.onerror = function (msg, url, line) {
+        var eb = document.getElementById('errBanner');
+        if (eb) {
+          eb.textContent = 'Lỗi trình duyệt: ' + msg + ' (dòng ' + line + ')';
+          eb.classList.remove('hidden');
+        }
+      };
+
+      var _memStore = {};
+      function safeGet(k) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(k) : (_memStore[k] || null);
+        } catch (e) {
+          return _memStore[k] || null;
+        }
+      }
+      function safeSet(k, v) {
+        _memStore[k] = v;
+        try {
+          if (window.localStorage) window.localStorage.setItem(k, v);
+        } catch (e) {}
+      }
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function scrollTopSafe() {
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      var CHAPTER_META = {
+        1: { name: 'Chương 1: Tổng quan & Lớp Vật lý', desc: 'Mô hình OSI/TCP-IP, PDU, cáp UTP/STP, thiết bị tầng 1–2, đổi nhị phân/Hexa.' },
+        2: { name: 'Chương 2: Lớp Liên kết dữ liệu', desc: 'Địa chỉ MAC, Switch, CSMA/CD, Token Bus/Ring, CRC, MTU, chuyển mạch kênh/gói.' },
+        3: { name: 'Chương 3: Lớp Mạng & Subnetting', desc: 'Phân lớp IPv4, Subnet Mask, chia mạng LAN, VLSM, ARP/RARP, ICMP, gói tin IP.' },
+        4: { name: 'Chương 4: Lớp Giao vận (TCP/UDP)', desc: 'TCP vs UDP, Port 16 bit, bắt tay 3 bước, Checksum và nhóm câu phủ định.' },
+        5: { name: 'Chương 5: Lớp Ứng dụng & Trình diễn', desc: 'SMTP/POP3, HTTP/HTTPS, FTP, DNS, Telnet, bảng Port, mã hóa, tìm kiếm Google.' }
+      };
+
+      var STORE_KEY = 'mmt_292_progress_v1';
+      var QUESTIONS = window.MMT_QUESTIONS || [];
+      var progress = loadProgress();
+      var session = null;
+      var navFilter = 'all';
+      var timerInterval = null;
+
+      if (!QUESTIONS.length) {
+        var eb = document.getElementById('errBanner');
+        if (eb) {
+          eb.textContent = 'Không tìm thấy dữ liệu câu hỏi (questions.js). Nếu dùng bản zip, hãy giải nén cả 2 file index.html và questions.js vào cùng một thư mục rồi mới mở.';
+          eb.classList.remove('hidden');
+        }
+      } else {
+        var rd = document.getElementById('readyDot');
+        if (rd) rd.style.display = 'inline';
+      }
+
+      function loadProgress() {
+        try {
+          var raw = JSON.parse(safeGet(STORE_KEY) || '{}');
+          return {
+            mastered: toMap(raw.mastered || []),
+            wrong: toMap(raw.wrong || [])
+          };
+        } catch (e) {
+          return { mastered: {}, wrong: {} };
+        }
+      }
+      function toMap(arr) {
+        var m = {};
+        for (var i = 0; i < arr.length; i++) m[arr[i]] = true;
+        return m;
+      }
+      function mapKeys(m) {
+        var out = [];
+        for (var k in m) {
+          if (Object.prototype.hasOwnProperty.call(m, k) && m[k]) out.push(Number(k));
+        }
+        return out;
+      }
+      function saveProgress() {
+        safeSet(STORE_KEY, JSON.stringify({
+          mastered: mapKeys(progress.mastered),
+          wrong: mapKeys(progress.wrong)
+        }));
+        updateHomeStats();
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.add('hidden'); }, 2400);
+      }
+
+      function toggleTheme() {
+        var html = document.documentElement;
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        safeSet('mmt_theme', next);
+        document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+      }
+      (function initTheme() {
+        var saved = safeGet('mmt_theme');
+        if (saved) {
+          document.documentElement.setAttribute('data-theme', saved);
+          document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+        }
+      })();
+
+      function shareLink() {
+        var url = window.location.href;
+        if (navigator.clipboard && url.indexOf('http') === 0) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('✅ Đã copy link web! Gửi cho bạn bè ngay nhé.');
+          });
+        } else {
+          showToast('💡 Đẩy thư mục này lên Vercel hoặc GitHub Pages để lấy link chia sẻ nhé!');
+        }
+      }
+
+      function updateHomeStats() {
+        var total = QUESTIONS.length;
+        var done = mapKeys(progress.mastered).length;
+        var wrong = mapKeys(progress.wrong).length;
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('statDone').textContent = done + '/' + total;
+        document.getElementById('statWrong').textContent = wrong;
+        document.getElementById('statAcc').textContent = pct + '%';
+        document.getElementById('wrongCountHero').textContent = wrong;
+        renderModeCards();
+      }
+
+      function renderModeCards() {
+        var grid = document.getElementById('modeGrid');
+        var cards = [];
+        var doneAll = mapKeys(progress.mastered).length;
+        var totalAll = QUESTIONS.length || 1;
+        cards.push({
+          key: 'all',
+          badge: QUESTIONS.length + ' câu',
+          pillClass: 'pill-purple',
+          title: '🚀 Trọn bộ cả 5 chương',
+          desc: 'Cày liên tục toàn bộ ngân hàng 292 câu từ Chương 1 đến Chương 5.',
+          pct: Math.round((doneAll / totalAll) * 100),
+          sub: 'Đã đúng ' + doneAll + '/' + QUESTIONS.length
+        });
+
+        for (var ch = 1; ch <= 5; ch++) {
+          var list = [];
+          var okCount = 0;
+          var badCount = 0;
+          for (var i = 0; i < QUESTIONS.length; i++) {
+            if (QUESTIONS[i].ch === ch) {
+              list.push(QUESTIONS[i]);
+              if (progress.mastered[QUESTIONS[i].id]) okCount++;
+              if (progress.wrong[QUESTIONS[i].id]) badCount++;
+            }
+          }
+          var pct = list.length ? Math.round((okCount / list.length) * 100) : 0;
+          cards.push({
+            key: 'ch' + ch,
+            badge: list.length + ' câu',
+            pillClass: ch === 3 ? 'pill-warn' : 'pill',
+            title: CHAPTER_META[ch].name,
+            desc: CHAPTER_META[ch].desc,
+            pct: pct,
+            sub: 'Vững ' + okCount + '/' + list.length + (badCount ? ' • Sai ' + badCount : '')
+          });
+        }
+
+        var html = '';
+        for (var cIdx = 0; cIdx < cards.length; cIdx++) {
+          var c = cards[cIdx];
+          html += '<button type="button" class="mode-card" onclick="startQuiz(\'' + c.key + '\')">' +
+            '<div>' +
+              '<div class="mode-head">' +
+                '<span class="pill ' + c.pillClass + '">' + c.badge + '</span>' +
+                '<span style="font-size:0.78rem;color:var(--muted);font-weight:600;">' + c.pct + '%</span>' +
+              '</div>' +
+              '<div class="mode-title">' + c.title + '</div>' +
+              '<div class="mode-desc">' + c.desc + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:0.78rem;color:var(--muted)">' + c.sub + '</div>' +
+              '<div class="mini-bar"><div style="width:' + c.pct + '%"></div></div>' +
+            '</div>' +
+          '</button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function filterByCh(ch) {
+        var out = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (QUESTIONS[i].ch === ch) out.push(QUESTIONS[i]);
+        }
+        return out;
+      }
+
+      function startQuiz(mode, customList, customTitle) {
+        if (!QUESTIONS.length) {
+          showToast('⚠️ Chưa tải được bộ câu hỏi!');
+          return;
+        }
+        var pool = [];
+        var title = customTitle || '';
+        var isExam = false;
+        var shuffleQ = document.getElementById('optShuffleQ').checked;
+        var shuffleA = document.getElementById('optShuffleA').checked;
+        var instant = document.getElementById('optInstant').checked;
+
+        if (customList) {
+          pool = customList.slice();
+        } else if (mode === 'all') {
+          pool = QUESTIONS.slice();
+          title = 'Trọn bộ 292 câu (5 Chương)';
+        } else if (mode === 'hot') {
+          for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].hot) pool.push(QUESTIONS[i]);
+          title = '53 câu trọng tâm hay bẫy';
+        } else if (mode === 'wrong') {
+          for (var w = 0; w < QUESTIONS.length; w++) if (progress.wrong[QUESTIONS[w].id]) pool.push(QUESTIONS[w]);
+          if (!pool.length) {
+            showToast('🎉 Hiện bạn chưa có câu sai nào cần gỡ!');
+            return;
+          }
+          title = 'Gỡ câu sai (' + pool.length + ' câu)';
+        } else if (mode === 'exam40') {
+          var quotas = [[1, 8], [2, 7], [3, 13], [4, 5], [5, 7]];
+          for (var qIdx = 0; qIdx < quotas.length; qIdx++) {
+            var part = shuffle(filterByCh(quotas[qIdx][0])).slice(0, quotas[qIdx][1]);
+            for (var p = 0; p < part.length; p++) pool.push(part[p]);
+          }
+          pool = shuffle(pool);
+          title = 'Thi thử tổng hợp (40 câu • 45 phút)';
+          isExam = true;
+          instant = false;
+          shuffleQ = false;
+        } else if (mode.indexOf('ch') === 0) {
+          var ch = Number(mode.slice(2));
+          pool = filterByCh(ch);
+          title = CHAPTER_META[ch].name;
+        }
+
+        if (shuffleQ) pool = shuffle(pool);
+
+        var items = [];
+        for (var k = 0; k < pool.length; k++) {
+          var q = pool[k];
+          var order = [0, 1, 2, 3];
+          if (shuffleA) order = shuffle(order);
+          var dispOpts = [q.opts[order[0]], q.opts[order[1]], q.opts[order[2]], q.opts[order[3]]];
+          items.push({
+            id: q.id, ch: q.ch, code: q.code, q: q.q, hint: q.hint, hot: q.hot,
+            displayOpts: dispOpts,
+            displayAns: order.indexOf(q.ans),
+            picked: null,
+            flagged: false,
+            showHint: false
+          });
+        }
+
+        session = {
+          mode: mode, title: title, items: items, idx: 0,
+          instant: instant, isExam: isExam,
+          secondsLeft: isExam ? 45 * 60 : 0,
+          finished: false
+        };
+
+        clearInterval(timerInterval);
+        var timerEl = document.getElementById('timerBadge');
+        if (isExam) {
+          timerEl.classList.remove('hidden');
+          updateTimerUI();
+          timerInterval = setInterval(function () {
+            session.secondsLeft--;
+            updateTimerUI();
+            if (session.secondsLeft <= 0) {
+              clearInterval(timerInterval);
+              showToast('⏰ Hết giờ! Hệ thống tự động nộp bài.');
+              finishQuiz(true);
+            }
+          }, 1000);
+        } else {
+          timerEl.classList.add('hidden');
+        }
+
+        navFilter = 'all';
+        document.getElementById('homeView').classList.add('hidden');
+        document.getElementById('resultView').classList.add('hidden');
+        document.getElementById('quizView').classList.remove('hidden');
+        document.getElementById('quizTitle').textContent = title;
+        renderQuestion();
+        renderNav();
+        scrollTopSafe();
+      }
+
+      function updateTimerUI() {
+        var m = pad2(Math.floor(session.secondsLeft / 60));
+        var s = pad2(session.secondsLeft % 60);
+        document.getElementById('timerBadge').textContent = '⏱ ' + m + ':' + s;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function formatQuestionHTML(text) {
+        var safe = escapeHtml(text);
+        safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+        safe = safe.replace(/(KHÔNG ĐÚNG|không đúng|KHÔNG CÓ|không có|KHÔNG ĐƯỢC|không được|\bKHÔNG\b)/gi,
+          function (m) { return '<span class="neg-badge">⚠️ ' + m.toUpperCase() + '</span>'; });
+        return safe;
+      }
+
+      function renderQuestion() {
+        var item = session.items[session.idx];
+        var total = session.items.length;
+        document.getElementById('quizCounter').textContent = 'Câu ' + (session.idx + 1) + ' / ' + total;
+        var answeredCount = 0;
+        for (var a = 0; a < total; a++) if (session.items[a].picked !== null) answeredCount++;
+        document.getElementById('progressFill').style.width = Math.round((answeredCount / total) * 100) + '%';
+
+        document.getElementById('qCode').textContent = item.code;
+        document.getElementById('qChapter').textContent = 'Chương ' + item.ch;
+        document.getElementById('qHotBadge').classList.toggle('hidden', !item.hot);
+        document.getElementById('flagBtn').textContent = item.flagged ? '⭐ Đã đánh dấu' : '☆ Đánh dấu';
+
+        document.getElementById('qText').innerHTML = formatQuestionHTML(item.q);
+
+        var letters = ['A', 'B', 'C', 'D'];
+        var locked = session.instant && item.picked !== null;
+        var optsHtml = '';
+        for (var i = 0; i < item.displayOpts.length; i++) {
+          var cls = 'opt-btn';
+          if (locked) {
+            if (i === item.displayAns) cls += ' correct';
+            else if (i === item.picked) cls += ' wrong';
+          } else if (i === item.picked) {
+            cls += ' selected';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" ' + (locked ? 'disabled' : '') + ' onclick="pickOption(' + i + ')">' +
+            '<span class="opt-key">' + letters[i] + '</span>' +
+            '<span>' + escapeHtml(item.displayOpts[i]) + '</span>' +
+          '</button>';
+        }
+        document.getElementById('optionsList').innerHTML = optsHtml;
+
+        var hintBox = document.getElementById('hintBox');
+        var hintBtn = document.getElementById('hintBtn');
+        if (item.hint) {
+          hintBtn.classList.remove('hidden');
+          if (item.showHint && !locked) {
+            hintBox.innerHTML = '<strong>💡 Gợi ý:</strong> ' + escapeHtml(item.hint);
+            hintBox.classList.remove('hidden');
+          } else {
+            hintBox.classList.add('hidden');
+          }
+        } else {
+          hintBtn.classList.add('hidden');
+          hintBox.classList.add('hidden');
+        }
+
+        var fb = document.getElementById('feedbackBox');
+        if (locked) {
+          var isOk = item.picked === item.displayAns;
+          fb.className = 'feedback-box ' + (isOk ? 'ok' : 'bad');
+          fb.innerHTML = '<strong>' + (isOk ? '✅ Chính xác!' : '❌ Chưa đúng!') + '</strong> Đáp án đúng: <strong>' +
+            letters[item.displayAns] + '. ' + escapeHtml(item.displayOpts[item.displayAns]) + '</strong>' +
+            (item.hint ? '<div style="margin-top:6px;">💡 ' + escapeHtml(item.hint) + '</div>' : '');
+          fb.classList.remove('hidden');
+        } else {
+          fb.classList.add('hidden');
+        }
+
+        document.getElementById('prevBtn').disabled = session.idx === 0;
+        document.getElementById('nextBtn').textContent = session.idx === total - 1 ? 'Nộp bài ✅' : 'Câu tiếp →';
+      }
+
+      function pickOption(optIdx) {
+        var item = session.items[session.idx];
+        if (session.instant && item.picked !== null) return;
+        item.picked = optIdx;
+        if (session.instant) {
+          if (optIdx === item.displayAns) {
+            progress.mastered[item.id] = true;
+            delete progress.wrong[item.id];
+          } else {
+            progress.wrong[item.id] = true;
+          }
+          saveProgress();
+        }
+        renderQuestion();
+        renderNav();
+      }
+
+      function toggleHint() {
+        var item = session.items[session.idx];
+        if (!item.hint) return;
+        item.showHint = !item.showHint;
+        renderQuestion();
+      }
+
+      function toggleFlag() {
+        var item = session.items[session.idx];
+        item.flagged = !item.flagged;
+        renderQuestion();
+        renderNav();
+      }
+
+      function moveQ(delta) {
+        var next = session.idx + delta;
+        if (next >= session.items.length) { finishQuiz(false); return; }
+        if (next < 0) return;
+        session.idx = next;
+        renderQuestion();
+        renderNav();
+      }
+
+      function jumpQ(i) {
+        session.idx = i;
+        renderQuestion();
+        renderNav();
+      }
+
+      function setNavFilter(f) {
+        navFilter = f;
+        renderNav();
+      }
+
+      function renderNav() {
+        var grid = document.getElementById('navGrid');
+        var done = 0;
+        for (var j = 0; j < session.items.length; j++) if (session.items[j].picked !== null) done++;
+        document.getElementById('navSummary').textContent = done + '/' + session.items.length + ' đã làm';
+
+        var html = '';
+        for (var i = 0; i < session.items.length; i++) {
+          var item = session.items[i];
+          if (navFilter === 'todo' && item.picked !== null) continue;
+          if (navFilter === 'flag' && !item.flagged) continue;
+          var cls = 'nav-cell';
+          if (i === session.idx) cls += ' current';
+          if (item.flagged) cls += ' flagged';
+          if (item.picked !== null) {
+            if (session.instant) cls += (item.picked === item.displayAns ? ' ok' : ' bad');
+            else cls += ' answered';
+          }
+          html += '<button type="button" class="' + cls + '" onclick="jumpQ(' + i + ')">' + (i + 1) + '</button>';
+        }
+        grid.innerHTML = html || '<div style="grid-column:1/-1;color:var(--muted);font-size:0.82rem;padding:8px 0;">Không có câu nào trong bộ lọc này.</div>';
+      }
+
+      function finishQuiz(force) {
+        var unanswered = 0;
+        for (var u = 0; u < session.items.length; u++) if (session.items[u].picked === null) unanswered++;
+        if (!force && unanswered > 0) {
+          if (typeof window.confirm === 'function' && !window.confirm('Bạn còn ' + unanswered + ' câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chứ?')) return;
+        }
+        clearInterval(timerInterval);
+        session.finished = true;
+
+        var ok = 0;
+        for (var i = 0; i < session.items.length; i++) {
+          var item = session.items[i];
+          if (item.picked === item.displayAns) {
+            ok++;
+            progress.mastered[item.id] = true;
+            delete progress.wrong[item.id];
+          } else if (item.picked !== null) {
+            progress.wrong[item.id] = true;
+          }
+        }
+        saveProgress();
+
+        var total = session.items.length;
+        var pct = Math.round((ok / total) * 100);
+        var score10 = ((ok / total) * 10).toFixed(2);
+        document.getElementById('resModeBadge').textContent = session.title;
+        document.getElementById('resScore').textContent = ok + ' / ' + total + ' (' + pct + '%)';
+        document.getElementById('resScore').style.color = pct >= 80 ? 'var(--ok)' : (pct >= 50 ? 'var(--warn)' : 'var(--bad)');
+        document.getElementById('resSub').textContent = 'Quy đổi thang 10: ' + score10 + ' điểm • Sai/bỏ trống: ' + (total - ok) + ' câu (đã tự động lưu các câu sai vào mục Gỡ câu sai).';
+
+        var wrongCount = total - ok;
+        document.getElementById('retryWrongBtn').classList.toggle('hidden', wrongCount === 0);
+
+        document.getElementById('quizView').classList.add('hidden');
+        document.getElementById('resultView').classList.remove('hidden');
+        renderReview(wrongCount ? 'wrong' : 'all');
+        scrollTopSafe();
+      }
+
+      function renderReview(filter) {
+        var letters = ['A', 'B', 'C', 'D'];
+        var html = '';
+        for (var idx = 0; idx < session.items.length; idx++) {
+          var item = session.items[idx];
+          var isOk = item.picked === item.displayAns;
+          if (filter !== 'all' && isOk) continue;
+          var userTxt = item.picked === null ? '<em>Chưa trả lời</em>' : (letters[item.picked] + '. ' + escapeHtml(item.displayOpts[item.picked]));
+          var ansTxt = letters[item.displayAns] + '. ' + escapeHtml(item.displayOpts[item.displayAns]);
+          html += '<div class="review-item ' + (isOk ? 'ok' : 'bad') + '">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+              '<strong>Câu ' + (idx + 1) + ' (' + item.code + ')</strong>' +
+              '<span class="pill ' + (isOk ? 'pill-ok' : 'pill-bad') + '">' + (isOk ? 'Đúng' : 'Sai / Bỏ trống') + '</span>' +
+            '</div>' +
+            '<div style="margin-bottom:8px;">' + formatQuestionHTML(item.q) + '</div>' +
+            '<div style="font-size:0.88rem;">Bạn chọn: <strong style="color:' + (isOk ? 'var(--ok)' : 'var(--bad)') + '">' + userTxt + '</strong></div>' +
+            (!isOk ? '<div style="font-size:0.88rem;margin-top:3px;">Đáp án đúng: <strong style="color:var(--ok)">' + ansTxt + '</strong></div>' : '') +
+            (item.hint ? '<div style="font-size:0.84rem;color:var(--muted);margin-top:6px;">💡 ' + escapeHtml(item.hint) + '</div>' : '') +
+          '</div>';
+        }
+        document.getElementById('reviewList').innerHTML = html || '<div class="review-item ok">🎉 Xuất sắc! Bạn đúng toàn bộ các câu trong lượt này!</div>';
+      }
+
+      function retrySessionWrong() {
+        var wrongIds = {};
+        for (var i = 0; i < session.items.length; i++) {
+          if (session.items[i].picked !== session.items[i].displayAns) wrongIds[session.items[i].id] = true;
+        }
+        var list = [];
+        for (var j = 0; j < QUESTIONS.length; j++) if (wrongIds[QUESTIONS[j].id]) list.push(QUESTIONS[j]);
+        if (!list.length) return;
+        startQuiz('custom', list, 'Làm lại ' + list.length + ' câu sai vừa rồi');
+      }
+
+      function confirmExit() {
+        if (session && !session.finished && session.isExam) {
+          if (typeof window.confirm === 'function' && !window.confirm('Bạn đang trong bài thi thử, thoát ra sẽ mất lượt hiện tại. Tiếp tục?')) return;
+        }
+        goHome();
+      }
+
+      function goHome() {
+        clearInterval(timerInterval);
+        document.getElementById('quizView').classList.add('hidden');
+        document.getElementById('resultView').classList.add('hidden');
+        document.getElementById('homeView').classList.remove('hidden');
+        updateHomeStats();
+        scrollTopSafe();
+      }
+
+      function resetProgress() {
+        if (typeof window.confirm === 'function' && !window.confirm('Xóa toàn bộ tiến độ đã lưu và danh sách câu sai trên máy này?')) return;
+        progress = { mastered: {}, wrong: {} };
+        saveProgress();
+        showToast('Đã đặt lại tiến độ về 0.');
+      }
+
+      function runSearch() {
+        var kw = document.getElementById('searchInput').value.trim().toLowerCase();
+        var box = document.getElementById('searchResults');
+        var cnt = document.getElementById('searchCount');
+        if (!kw) {
+          box.innerHTML = '';
+          cnt.textContent = 'Nhập từ khóa (vd: SMTP, /27, CSMA, TTL, không đúng...)';
+          return;
+        }
+        var matches = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          var hit = q.q.toLowerCase().indexOf(kw) !== -1 ||
+            q.code.toLowerCase().indexOf(kw) !== -1 ||
+            (q.hint && q.hint.toLowerCase().indexOf(kw) !== -1);
+          if (!hit) {
+            for (var o = 0; o < q.opts.length; o++) {
+              if (q.opts[o].toLowerCase().indexOf(kw) !== -1) { hit = true; break; }
+            }
+          }
+          if (hit) matches.push(q);
+        }
+        cnt.textContent = 'Tìm thấy ' + matches.length + ' câu';
+        var html = '';
+        var lim = Math.min(matches.length, 40);
+        for (var m = 0; m < lim; m++) {
+          var item = matches[m];
+          html += '<div class="sr-item">' +
+            '<div><span class="pill">' + item.code + '</span> ' + formatQuestionHTML(item.q) + '</div>' +
+            '<div class="sr-ans">✅ Đáp án: ' + escapeHtml(item.opts[item.ans]) + '</div>' +
+            (item.hint ? '<div class="sr-hint">💡 ' + escapeHtml(item.hint) + '</div>' : '') +
+          '</div>';
+        }
+        box.innerHTML = html;
+      }
+
+      function openCheatSheet() { document.getElementById('cheatModal').classList.remove('hidden'); }
+      function closeCheatSheet() { document.getElementById('cheatModal').classList.add('hidden'); }
+      function switchTab(id, btn) {
+        var tabs = ['tabSubnet', 'tabPorts', 'tabIP', 'tabTraps'];
+        for (var i = 0; i < tabs.length; i++) {
+          document.getElementById(tabs[i]).classList.toggle('hidden', tabs[i] !== id);
+        }
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
+        btn.classList.add('active');
+      }
+
+      var WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+      function renderLanBits(ones) {
+        var strip = document.getElementById('lanBits');
+        var html = '';
+        var maskVal = 0;
+        var sumParts = [];
+        for (var i = 0; i < WEIGHTS.length; i++) {
+          var on = i < ones;
+          if (on) { maskVal += WEIGHTS[i]; sumParts.push(WEIGHTS[i]); }
+          html += '<div class="bit-cell ' + (on ? 'on' : '') + '"><div>' + (on ? 1 : 0) + '</div><small>' + WEIGHTS[i] + '</small></div>';
+        }
+        strip.innerHTML = html;
+        var zeros = 8 - ones;
+        var nets = 1 << ones;
+        var hosts = (1 << zeros) - 2;
+        var sumStr = sumParts.length ? (sumParts.join(' + ') + ' = ' + maskVal) : '0';
+        document.getElementById('lanOut').innerHTML =
+          '👉 Mượn <strong>' + ones + ' bit <code>1</code></strong> (2<sup>' + ones + '</sup> = ' + nets + ' mạng) • Còn <strong>' + zeros + ' bit <code>0</code></strong> (2<sup>' + zeros + '</sup> - 2 = <strong>' + hosts + ' máy/LAN</strong>)<br/>' +
+          '👉 Cộng: <code>' + sumStr + '</code> ⇒ Subnet Mask: <strong><code>255.255.255.' + maskVal + '</code></strong> (<code>/' + (24 + ones) + '</code>)';
+      }
+      function calcFromLan() {
+        var lan = Math.max(1, Math.min(64, parseInt(document.getElementById('inLan').value, 10) || 1));
+        var m = 0; while ((1 << m) < lan && m < 6) m++;
+        document.getElementById('inHost').value = (1 << (8 - m)) - 2;
+        renderLanBits(m);
+      }
+      function calcFromHost() {
+        var host = Math.max(2, Math.min(126, parseInt(document.getElementById('inHost').value, 10) || 2));
+        var n = 2; while (((1 << n) - 2) < host && n < 7) n++;
+        var m = 8 - n;
+        document.getElementById('inLan').value = 1 << m;
+        renderLanBits(m);
+      }
+      function initCidrCalc() {
+        var sel = document.getElementById('inCidr');
+        for (var c = 8; c <= 30; c++) {
+          var opt = document.createElement('option');
+          opt.value = c; opt.textContent = '/' + c;
+          if (c === 20) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        calcCidr();
+        calcFromLan();
+      }
+      function calcCidr() {
+        var c = parseInt(document.getElementById('inCidr').value, 10);
+        var fullOcts = Math.floor(c / 8);
+        var rem = c % 8;
+        var octs = [0, 0, 0, 0];
+        for (var i = 0; i < fullOcts; i++) octs[i] = 255;
+        var remSum = 0;
+        for (var r = 0; r < rem; r++) remSum += WEIGHTS[r];
+        if (rem > 0 && fullOcts < 4) octs[fullOcts] = remSum;
+        var step = rem > 0 ? WEIGHTS[rem - 1] : 1;
+        var dynOct = rem > 0 ? fullOcts + 1 : fullOcts;
+        document.getElementById('cidrOut').innerHTML =
+          '👉 <strong><code>/' + c + '</code></strong> = <code>' + (fullOcts * 8) + ' + ' + rem + '</code> → Sửa <strong>ô số ' + dynOct + '</strong> • Bước nhảy: <strong><code>' + step + '</code></strong><br/>' +
+          '👉 Subnet Mask: <strong><code>' + octs.join('.') + '</code></strong>';
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (document.getElementById('quizView').classList.contains('hidden')) return;
+        if (!document.getElementById('cheatModal').classList.contains('hidden')) {
+          if (e.key === 'Escape') closeCheatSheet();
+          return;
+        }
+        var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        var k = (e.key || '').toLowerCase();
+        if (k in map) pickOption(map[k]);
+        else if (e.key === 'ArrowRight' || e.key === 'Enter') moveQ(1);
+        else if (e.key === 'ArrowLeft') moveQ(-1);
+        else if (k === 'h') toggleHint();
+      });
+
+      // Expose all UI handlers globally
+      window.goHome = goHome;
+      window.openCheatSheet = openCheatSheet;
+      window.closeCheatSheet = closeCheatSheet;
+      window.switchTab = switchTab;
+      window.shareLink = shareLink;
+      window.toggleTheme = toggleTheme;
+      window.startQuiz = startQuiz;
+      window.resetProgress = resetProgress;
+      window.runSearch = runSearch;
+      window.confirmExit = confirmExit;
+      window.finishQuiz = finishQuiz;
+      window.toggleFlag = toggleFlag;
+      window.toggleHint = toggleHint;
+      window.pickOption = pickOption;
+      window.moveQ = moveQ;
+      window.jumpQ = jumpQ;
+      window.setNavFilter = setNavFilter;
+      window.retrySessionWrong = retrySessionWrong;
+      window.renderReview = renderReview;
+      window.calcFromLan = calcFromLan;
+      window.calcFromHost = calcFromHost;
+      window.calcCidr = calcCidr;
+
+      initCidrCalc();
+      updateHomeStats();
+    })();
+  </script>
+</body>
+</html>
